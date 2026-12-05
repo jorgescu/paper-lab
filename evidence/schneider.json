@@ -1,0 +1,786 @@
+{
+  "study": {
+    "schemaVersion": "sep/1",
+    "id": "schneider",
+    "title": "Where the wave turns",
+    "source": {
+      "authors": "John B. Schneider",
+      "year": 2010,
+      "title": "Understanding the FDTD Method",
+      "identifier": "WSU \u00b7 chapter 7",
+      "location": "\u00a77.8 \u00b7 pp. 177\u2013179 \u00b7 Fig. 7.7 \u00b7 Eqs. 7.96\u201397",
+      "url": "https://eecs.wsu.edu/~schneidj/ufdtd/chap7.pdf"
+    },
+    "claim": {
+      "id": "schneider-01",
+      "statement": "At an averaged dielectric node, a finite grid predicts a reflection coefficient different from the continuum value of \u22121/3.",
+      "type": "computational",
+      "equation": "\u0393\u2095 = (Z\u2082 cos \u03ba\u2081 \u2212 Z\u2081 cos \u03ba\u2082) / (Z\u2082 cos \u03ba\u2081 + Z\u2081 cos \u03ba\u2082)",
+      "requires": "Measure electric spectra in two runs and de-embed to the interface. Compare with discrete and continuum theory separately.",
+      "falsifier": "A complex grid residual above 0.003 challenges the selected coefficient. Continuum errors above 0.01 reject continuum agreement.",
+      "review": "manual interpretation",
+      "parameterOrigin": "Fig. 7.7 gives \u03b5r = 1 and 4, mean 2.5 and 10 vacuum cells per wavelength. We choose S = 0.8, the SI scale, pulse, window, walls and 50-cell refinement. Wave and cavity controls are original."
+    },
+    "model_spec": {
+      "geometry": "10 m line with a midpoint interface or uniform control",
+      "excitation": "Right-going Gaussian packet of width \u03c3 = 0.42 m or a free PEC sine mode",
+      "solver": "yee/1",
+      "benchmarks": "A complex grid residual above 0.003 challenges the selected coefficient. Continuum errors above 0.01 reject continuum agreement.",
+      "assumptions": [
+        "Normal incidence in one dimension",
+        "Linear, lossless, nondispersive media with equal permeability",
+        "Mean permittivity at the interface E node",
+        "Isolate the first encounter before a boundary return"
+      ],
+      "units": {
+        "kind": "enum",
+        "cells": "1",
+        "S": "1",
+        "eps": "1",
+        "mu": "1",
+        "A": "V/m",
+        "f": "MHz",
+        "x": "m",
+        "boundary": "enum",
+        "mode": "1"
+      },
+      "parameters": [
+        {
+          "kind": "interface",
+          "cells": 1000,
+          "S": 0.8,
+          "eps": 4,
+          "mu": 1,
+          "A": 1,
+          "f": 599.584916,
+          "x": 2,
+          "boundary": "Mur",
+          "mode": 4
+        },
+        {
+          "kind": "interface",
+          "cells": 200,
+          "S": 0.8,
+          "eps": 4,
+          "mu": 1,
+          "A": 1,
+          "f": 599.584916,
+          "x": 2,
+          "boundary": "Mur",
+          "mode": 4
+        },
+        {
+          "kind": "wave",
+          "cells": 1000,
+          "S": 0.8,
+          "eps": 1,
+          "mu": 1,
+          "A": 1,
+          "f": 599.584916,
+          "x": 2,
+          "boundary": "Mur",
+          "mode": 4
+        },
+        {
+          "kind": "cavity",
+          "cells": 240,
+          "S": 0.8,
+          "eps": 1,
+          "mu": 1,
+          "A": 1,
+          "f": 599.584916,
+          "x": 2,
+          "boundary": "PEC",
+          "mode": 4
+        }
+      ]
+    },
+    "limitations": [
+      "One point of Fig. 7.7. Neither the full complex locus nor universal optimality is tested.",
+      "The benchmark specifies no pulse or time window. No material loss or measurement is represented."
+    ],
+    "hypothesis": "Would a non-averaged interface node introduce a phase shift? Sweep its permittivity with a two-probe phase reference."
+  },
+  "execution": {
+    "commit": "624230e522d094ea8342391dd35fe1ca59703340",
+    "files": {
+      "field-lab/run.cjs": "bf313035fcb8f863ec2fcffa9c151f1806a07f022a753287fc08088940eaa051",
+      "field-lab/yee.js": "e890f0a46510a452b3f932363554adb139a8dea9805a2b369a095cc5d828514d",
+      "formulas.py": "236fc62e6081565d64aafcc8e8862be600a87108d7ed12f962d98a8efe9b92bd",
+      "ingest.py": "38832ecd3fe8f169e83ea08851bc4e5d3765949e521d514046889e08c5ba7d48",
+      "journal.py": "8a1ba5c7d8ba32ce54133483aa9130c85abfb7fa0e09deed04d15c1e8e868663",
+      "protocol.py": "9782e14e2c5d278a95cf6d5689ed3b54e5cd1d70ed6899c123060386d39c1a45",
+      "requirements.lock": "0cb2c6e5ab562b2a88d06af4dc580f0050c89ee5d05cb79046e694520d20c677",
+      "studies/criteria.json": "af09596df320cefd4a28450dc80b1e4d481701654f7058d53cf12432c4fb80e0",
+      "studies/liu/model_spec.yaml": "ab1ac767601d28b9dfd43bfb8c65f7f0205b04b28ef352f599201d4a3c8e1f36",
+      "studies/schneider/model_spec.yaml": "b010e3b468db60f9fc0de8c9909a15fd20e1707613c408f60c4e742837f79f05",
+      "study.py": "ce3bd1e3a74496e7510ae868a9f1869d74b6c1da3ce91770403de7e9e73afe7e",
+      "vendor/agent_trace/__init__.py": "856fcc0d3117d6c02cbc04534544914f6267993f331e0f99c98c90ee9b9aefdd",
+      "vendor/agent_trace/contracts.py": "cecd86d2ec6b816c3f5e2910f3109d7762c795946a8321ac611ba135ba7983bb",
+      "vendor/agent_trace/storage.py": "87919af162ead91141f125ac68ae5609c6da3d0dce1161617ab7a7b1a6ea4404",
+      "vendor/chronos/cli/run.mjs": "7fc3da2d914770ae178a012e1da134721d6a3f5b3e05ec4b26f4175aa7f5afcb",
+      "vendor/chronos/packages/scheduler-core/src/analysis.ts": "eca004afcf9184c91401fff86f1384ee6cfbf52b7f77c01efad149ce2146cddb",
+      "vendor/chronos/packages/scheduler-core/src/simulate.ts": "de3933bed99abccc29e0de8dbaefcc1b3233a022d43c93c8d654c863c93b53aa",
+      "vendor/chronos/packages/scheduler-core/src/types.ts": "c2b0f2ebe952fdf10dd1d9c107eaa9ca1ad7716f2210f93738fb60538a8ab99e",
+      "vendor/chronos/packages/scheduler-core/src/validate.ts": "687b32e695d9361363d0c64a1d9800b0b2f00f391f488d4e98484115d7bd7c2f",
+      "vendor/chronos/tests/oracle.py": "543a3e311b25ba787a0232b3955e261f890fe7b733d954670a1cc84a10ca6905",
+      "vendor/neil/cst_runner.py": "f413b6d7a6a92e6963df491dbf20d884344a7adad042765200770c81b6d53e34",
+      "vendor/neil/falsify_template.py": "eada22efcde8551a5f75ba8b15ab96a3711a0e17dae443ca326fe2cb93e96223",
+      "vendor/neil/paper_compare.py": "42fe11e5eb6c359c9edb95cdf5cae2069c921d9c7ed82c6240857307c34fbe5b"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "node": "v24.22.3",
+      "sympy": "1.14.0",
+      "pydantic": "2.13.4",
+      "mpmath": "1.3.0"
+    },
+    "started": "2026-12-05T07:37:21.755692+00:00",
+    "seconds": 0.11417214900029649,
+    "seed": null,
+    "state": "SUCCEEDED",
+    "trace": {
+      "schema": "science-trace/1",
+      "input": "762bf50cb1789ffd682ad5a5790712f28645f9a02515f0504fc9c292dee2c7ab",
+      "provider": "local deterministic",
+      "events": [
+        {
+          "calls": 0,
+          "code": "opened",
+          "operation": "read local specification",
+          "parent": null,
+          "seq": 1,
+          "stage": "state",
+          "state": "PENDING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "e1847e772e2cf1590477c00d3fe3dd3bf73504625892d92319c7ff719bb8d63d"
+        },
+        {
+          "calls": 0,
+          "code": "started",
+          "operation": "read local specification",
+          "parent": 1,
+          "seq": 2,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "0293a9070896627c73944e0e1f6ad7db4d8ab0d8ae2f32c9f3bd4bce793c5d90"
+        },
+        {
+          "calls": 0,
+          "code": "valid_observation",
+          "operation": "validate extraction",
+          "parent": 2,
+          "seq": 3,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "fad031d337f11490b4eae537419ffee2eceb33677db81e66c3c2fcd1007e1c44"
+        },
+        {
+          "calls": 0,
+          "code": "valid_observation",
+          "operation": "check formula",
+          "parent": 3,
+          "seq": 4,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "1e6f2ff0483d20ab58c30decf0149fa9f93ad4b397cdd786eef7815410df07a7"
+        },
+        {
+          "calls": 0,
+          "code": "begin_plan",
+          "operation": "compile experiment",
+          "parent": 4,
+          "seq": 5,
+          "stage": "runtime",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "5602f4ce8d43b335fd719c43152113013f94684040fc2aa7090b49f6b3ced299"
+        },
+        {
+          "calls": 0,
+          "code": "allow_read",
+          "operation": "authorize backend",
+          "parent": 5,
+          "seq": 6,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "035e3b6c01b58a3e584bfaa411c61d0ac14669b3868fa765057bfb93b88d4c50"
+        },
+        {
+          "calls": 0,
+          "code": "await_tool",
+          "operation": "execute solver",
+          "parent": 6,
+          "seq": 7,
+          "stage": "state",
+          "state": "WAITING_TOOL",
+          "tokens": 0,
+          "tool": null,
+          "hash": "5b793a99057901644aaee2d6b498aca95475f9d8e4b918e9a3600331cf139a10"
+        },
+        {
+          "calls": 1,
+          "code": "dispatch",
+          "operation": "execute solver",
+          "parent": 7,
+          "seq": 8,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 0,
+          "tool": null,
+          "hash": "f5b40554539b6eb07e952825c6f8f2155c24b774a6fda4200606c9363d8029b7"
+        },
+        {
+          "calls": 1,
+          "code": "resume",
+          "operation": "execute solver",
+          "parent": 8,
+          "seq": 9,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "fb59dfa86049f4e98f3b15fcf50e8f58facfbaca0299c27c4901bba14cc1e524"
+        },
+        {
+          "calls": 1,
+          "code": "valid_observation",
+          "operation": "parse observations",
+          "parent": 9,
+          "seq": 10,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "c26d6b67d82d1665b7f061bdae4b4a2f512ce56a36fa17044d3ed1b3861675da"
+        },
+        {
+          "calls": 1,
+          "code": "evidence_present",
+          "operation": "compare evidence",
+          "parent": 10,
+          "seq": 11,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "ff8a3ca3461d13a17456dcc57071c127266bf18d653af069739a77c6ff14b722"
+        },
+        {
+          "calls": 1,
+          "code": "complete",
+          "operation": "assemble manifest",
+          "parent": 11,
+          "seq": 12,
+          "stage": "state",
+          "state": "SUCCEEDED",
+          "tokens": 0,
+          "tool": null,
+          "hash": "2e6203a06ecf41d1265bcc48f2a9616bd958c696aa0d431734ae3de35b134759"
+        }
+      ]
+    }
+  },
+  "observations": [
+    {
+      "p": {
+        "A": 1,
+        "S": 0.8,
+        "boundary": "Mur",
+        "cells": 1000,
+        "eps": 4,
+        "f": 599.584916,
+        "kind": "interface",
+        "mode": 4,
+        "mu": 1,
+        "x": 2
+      },
+      "data": {
+        "dx": 0.01,
+        "dt": 0.026685127615852167,
+        "steps": 1500,
+        "ppw": 25,
+        "incidentSpeed": 0.299792458,
+        "materialSpeed": 0.149896229,
+        "materialImpedance": 188.3651567,
+        "inc": [
+          65.39743304342434,
+          7.6695235836644615
+        ],
+        "refl": [
+          -21.576412077242242,
+          2.9228434999901647
+        ],
+        "trans": [
+          42.581341494945804,
+          -11.365808093755737
+        ],
+        "r": [
+          -0.330674733049774,
+          1.4748572121914272e-07
+        ],
+        "t": [
+          0.6693250750338766,
+          -4.553758535252861e-07
+        ],
+        "R": 0.10934577907756106,
+        "T": 0.895992112138624,
+        "powerTheory": [
+          0.1111111111111111,
+          0.8888888888888888
+        ],
+        "K1": 0.06284676069095327,
+        "K2": 0.12594347903020323
+      },
+      "checks": [
+        {
+          "name": "Reflection \u00b7 continuum",
+          "observed": -0.330674733049774,
+          "imag": 1.4748572121914272e-07,
+          "expected": -0.3333333333333333,
+          "unit": "1",
+          "error": 0.00265860028765018,
+          "relative": 0.00797580086295054,
+          "tolerance": 0.01,
+          "passed": true
+        },
+        {
+          "name": "Transmission \u00b7 continuum",
+          "observed": 0.6693250750338766,
+          "imag": -4.553758535252861e-07,
+          "expected": 0.6666666666666666,
+          "unit": "1",
+          "error": 0.002658408406212114,
+          "relative": 0.003987612609318171,
+          "tolerance": 0.01,
+          "passed": true
+        },
+        {
+          "name": "R + T \u00b7 continuum flux",
+          "observed": 1.005337891216185,
+          "imag": 0,
+          "expected": 1,
+          "unit": "1",
+          "error": 0.005337891216184998,
+          "relative": 0.005337891216184998,
+          "tolerance": 0.02,
+          "passed": true
+        },
+        {
+          "name": "Reflection \u00b7 grid",
+          "observed": -0.330674733049774,
+          "imag": 1.4748572121914272e-07,
+          "expected": -0.3306747928611732,
+          "unit": "1",
+          "error": 1.5915225865132448e-07,
+          "relative": 4.812954059009305e-07,
+          "tolerance": 0.003,
+          "passed": true
+        },
+        {
+          "name": "Transmission \u00b7 grid",
+          "observed": 0.6693250750338766,
+          "imag": -4.553758535252861e-07,
+          "expected": 0.6693252071388267,
+          "unit": "1",
+          "error": 4.741506994745613e-07,
+          "relative": 7.084010798000863e-07,
+          "tolerance": 0.003,
+          "passed": true
+        }
+      ],
+      "warnings": [],
+      "frames": [],
+      "ms": 13.269998000000001,
+      "id": "schneider-01-1",
+      "kind": "simulation"
+    },
+    {
+      "p": {
+        "A": 1,
+        "S": 0.8,
+        "boundary": "Mur",
+        "cells": 200,
+        "eps": 4,
+        "f": 599.584916,
+        "kind": "interface",
+        "mode": 4,
+        "mu": 1,
+        "x": 2
+      },
+      "data": {
+        "dx": 0.05,
+        "dt": 0.13342563807926086,
+        "steps": 300,
+        "ppw": 5,
+        "incidentSpeed": 0.299792458,
+        "materialSpeed": 0.149896229,
+        "materialImpedance": 188.3651567,
+        "inc": [
+          12.350852282597181,
+          5.200178653279667
+        ],
+        "refl": [
+          -2.1253606544774004,
+          2.4984289160912097
+        ],
+        "trans": [
+          -0.048162727207392994,
+          -10.121118019327781
+        ],
+        "r": [
+          -0.2447690955887115,
+          4.282613595182894e-06
+        ],
+        "t": [
+          0.7552624285267524,
+          1.592846735737341e-05
+        ],
+        "R": 0.05991191017365656,
+        "T": 1.1408426723956877,
+        "powerTheory": [
+          0.1111111111111111,
+          0.8888888888888888
+        ],
+        "K1": 0.3161002097537816,
+        "K2": 0.6709428254162533
+      },
+      "checks": [
+        {
+          "name": "Reflection \u00b7 continuum",
+          "observed": -0.2447690955887115,
+          "imag": 4.282613595182894e-06,
+          "expected": -0.3333333333333333,
+          "unit": "1",
+          "error": 0.08856423784816689,
+          "relative": 0.2656927135445007,
+          "tolerance": 0.01,
+          "passed": false
+        },
+        {
+          "name": "Transmission \u00b7 continuum",
+          "observed": 0.7552624285267524,
+          "imag": 1.592846735737341e-05,
+          "expected": 0.6666666666666666,
+          "unit": "1",
+          "error": 0.08859576329196055,
+          "relative": 0.13289364493794084,
+          "tolerance": 0.01,
+          "passed": false
+        },
+        {
+          "name": "R + T \u00b7 continuum flux",
+          "observed": 1.2007545825693442,
+          "imag": 0,
+          "expected": 1,
+          "unit": "1",
+          "error": 0.2007545825693442,
+          "relative": 0.2007545825693442,
+          "tolerance": 0.02,
+          "passed": false
+        },
+        {
+          "name": "Reflection \u00b7 grid",
+          "observed": -0.2447690955887115,
+          "imag": 4.282613595182894e-06,
+          "expected": -0.24474958024611854,
+          "unit": "1",
+          "error": 1.997972411536059e-05,
+          "relative": 8.163333352918976e-05,
+          "tolerance": 0.003,
+          "passed": true
+        },
+        {
+          "name": "Transmission \u00b7 grid",
+          "observed": 0.7552624285267524,
+          "imag": 1.592846735737341e-05,
+          "expected": 0.7552504197538814,
+          "unit": "1",
+          "error": 1.9948100115602714e-05,
+          "relative": 2.641256408980658e-05,
+          "tolerance": 0.003,
+          "passed": true
+        }
+      ],
+      "warnings": [
+        "Below 20 cells per shortest wavelength. Inspect dispersion and the continuum residual."
+      ],
+      "frames": [],
+      "ms": 3.6930739999999957,
+      "id": "schneider-01-2",
+      "kind": "simulation"
+    },
+    {
+      "p": {
+        "A": 1,
+        "S": 0.8,
+        "boundary": "Mur",
+        "cells": 1000,
+        "eps": 1,
+        "f": 599.584916,
+        "kind": "wave",
+        "mode": 4,
+        "mu": 1,
+        "x": 2
+      },
+      "data": {
+        "dx": 0.01,
+        "dt": 0.026685127615852167,
+        "steps": 1500,
+        "ppw": 50,
+        "incidentSpeed": 0.299792458,
+        "materialSpeed": 0.299792458,
+        "materialImpedance": 376.7303134,
+        "x0": 2.000000000020764,
+        "x1": 3.798694265554318,
+        "t": 6.004153713566738
+      },
+      "checks": [
+        {
+          "name": "Centroid speed",
+          "observed": 0.2995749861415604,
+          "imag": 0,
+          "expected": 0.299792458,
+          "unit": "m/ns",
+          "error": 0.0002174718584395663,
+          "relative": 0.0007254080369145454,
+          "tolerance": 0.0029979245799999998,
+          "passed": true
+        }
+      ],
+      "warnings": [],
+      "frames": [],
+      "ms": 3.015939000000003,
+      "id": "schneider-01-3",
+      "kind": "simulation"
+    },
+    {
+      "p": {
+        "A": 1,
+        "S": 0.8,
+        "boundary": "PEC",
+        "cells": 240,
+        "eps": 1,
+        "f": 599.584916,
+        "kind": "cavity",
+        "mode": 4,
+        "mu": 1,
+        "x": 2
+      },
+      "data": {
+        "dx": 0.041666666666666664,
+        "dt": 0.11118803173271735,
+        "steps": 300,
+        "ppw": 120,
+        "incidentSpeed": 0.299792458,
+        "materialSpeed": 0.299792458,
+        "materialImpedance": 376.7303134,
+        "crossings": [
+          4.1697226658493465,
+          20.848613329275363
+        ]
+      },
+      "checks": [
+        {
+          "name": "Free mode frequency",
+          "observed": 59.95602586404806,
+          "imag": 0,
+          "expected": 59.9584916,
+          "unit": "MHz",
+          "error": 0.0024657359519437705,
+          "relative": 4.112404909038389e-05,
+          "tolerance": 0.5995849160000001,
+          "passed": true
+        }
+      ],
+      "warnings": [],
+      "frames": [],
+      "ms": 0.2596049999999934,
+      "sweep": {
+        "rows": [
+          {
+            "cells": 60,
+            "n": 30,
+            "dx": 0.16666666666666666,
+            "dt": 0.4447521269308694,
+            "t": 13.342563807926082,
+            "rms": 0.0022311922558319744,
+            "relative": 0.003155382348459399,
+            "max": 0.0031380968338021176,
+            "order": null,
+            "ms": 0.39501599999999826,
+            "gridBytes": 1936
+          },
+          {
+            "cells": 120,
+            "n": 60,
+            "dx": 0.08333333333333333,
+            "dt": 0.2223760634654347,
+            "t": 13.342563807926082,
+            "rms": 0.0005564823816643274,
+            "relative": 0.0007869849313713728,
+            "max": 0.0007869849313723032,
+            "order": 2.0034069146775657,
+            "ms": 1.0463440000000048,
+            "gridBytes": 3856
+          },
+          {
+            "cells": 240,
+            "n": 120,
+            "dx": 0.041666666666666664,
+            "dt": 0.11118803173271735,
+            "t": 13.342563807926082,
+            "rms": 0.00013903851360679633,
+            "relative": 0.0001966301516349275,
+            "max": 0.00019663015163562392,
+            "order": 2.00085144810146,
+            "ms": 0.27727099999999893,
+            "gridBytes": 7696
+          },
+          {
+            "cells": 480,
+            "n": 240,
+            "dx": 0.020833333333333332,
+            "dt": 0.055594015866358676,
+            "t": 13.342563807926082,
+            "rms": 3.475450060641804e-05,
+            "relative": 4.9150286111100356e-05,
+            "max": 4.915028611157668e-05,
+            "order": 2.000212844350972,
+            "ms": 0.40208700000000874,
+            "gridBytes": 15376
+          }
+        ],
+        "passed": true
+      },
+      "id": "schneider-01-4",
+      "kind": "simulation"
+    }
+  ],
+  "formula": [
+    {
+      "name": "Power conservation",
+      "method": "Symbolic rational simplification",
+      "domain": "Positive real impedances in \u03a9, lossless normal incidence",
+      "limit": "Continuum formulas only. Loss and discrete power normalization are excluded.",
+      "result": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "Matched load",
+      "method": "Substitution",
+      "domain": "Positive real impedances in \u03a9, lossless normal incidence",
+      "limit": "Continuum formulas only. Loss and discrete power normalization are excluded.",
+      "result": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "Low impedance limit",
+      "method": "One-sided limit",
+      "domain": "Positive real impedances in \u03a9, lossless normal incidence",
+      "limit": "Continuum formulas only. Loss and discrete power normalization are excluded.",
+      "result": "-1",
+      "expected": "-1",
+      "passed": true
+    },
+    {
+      "name": "Pole outside domain",
+      "method": "Positive-symbol equation solve",
+      "domain": "Positive real impedances in \u03a9, lossless normal incidence",
+      "limit": "Continuum formulas only. Loss and discrete power normalization are excluded.",
+      "result": "[]",
+      "expected": "[]",
+      "passed": true
+    },
+    {
+      "name": "Amplitude squared alone fails",
+      "method": "Exact counterexample to R + |\u03c4|\u00b2 = 1",
+      "domain": "Positive real impedances in \u03a9, lossless normal incidence",
+      "limit": "Continuum formulas only. Loss and discrete power normalization are excluded.",
+      "result": "5/9",
+      "expected": "5/9",
+      "passed": true
+    },
+    {
+      "name": "Dimensions",
+      "method": "SymPy SI impedance ratio",
+      "domain": "Positive real impedances in \u03a9, lossless normal incidence",
+      "limit": "Continuum formulas only. Loss and discrete power normalization are excluded.",
+      "result": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "Schneider continuum target",
+      "method": "Exact impedance substitution",
+      "domain": "Positive real impedances in \u03a9, lossless normal incidence",
+      "limit": "Continuum formulas only. Loss and discrete power normalization are excluded.",
+      "result": "-1/3",
+      "expected": "-1/3",
+      "passed": true
+    }
+  ],
+  "verification": {
+    "status": "PARTIALLY REPRODUCED",
+    "targets": {
+      "speedRelative": 0.01,
+      "reflectionAbsolute": 0.01,
+      "transmissionAbsolute": 0.01,
+      "powerAbsolute": 0.02,
+      "discreteComplexDistance": 0.003,
+      "modeFrequencyRelative": 0.01,
+      "orderMin": 1.85,
+      "orderMax": 2.15,
+      "exactTicks": 0,
+      "squareRelative": 0.01
+    },
+    "evidence": [
+      "analytical",
+      "simulation"
+    ],
+    "discrepancies": [
+      {
+        "id": "schneider-01-2",
+        "metric": "Reflection \u00b7 continuum",
+        "error": 0.08856423784816689,
+        "demonstrated": "Recorded residual exceeds its fixed tolerance.",
+        "plausible": "Finite-grid dispersion and impedance sampling.",
+        "unknown": "Individual error contributions have not been isolated."
+      },
+      {
+        "id": "schneider-01-2",
+        "metric": "Transmission \u00b7 continuum",
+        "error": 0.08859576329196055,
+        "demonstrated": "Recorded residual exceeds its fixed tolerance.",
+        "plausible": "Finite-grid dispersion and impedance sampling.",
+        "unknown": "Individual error contributions have not been isolated."
+      },
+      {
+        "id": "schneider-01-2",
+        "metric": "R + T \u00b7 continuum flux",
+        "error": 0.2007545825693442,
+        "demonstrated": "Recorded residual exceeds its fixed tolerance.",
+        "plausible": "Finite-grid dispersion and impedance sampling.",
+        "unknown": "Individual error contributions have not been isolated."
+      }
+    ],
+    "scope": "Selected grid coefficient only. Continuum agreement is assessed separately."
+  },
+  "hashes": {
+    "input": "762bf50cb1789ffd682ad5a5790712f28645f9a02515f0504fc9c292dee2c7ab",
+    "observations": "341d8230ee6601a1378e17d28d979f4436645e297a224db84d8965507bbb683e",
+    "payload": "68eb93cec99b13b3163e7c477c958592f8ef13ab351bde2f32a9086cafa3f68c"
+  }
+}

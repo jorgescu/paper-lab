@@ -1,0 +1,10 @@
+{
+  "exampleRanks": [
+    17,
+    1
+  ],
+  "divergence": true,
+  "scope": "Upstream synthetic controls only. No verdict on an original publication.",
+  "source": "68eb93cec99b13b3163e7c477c958592f8ef13ab351bde2f32a9086cafa3f68c",
+  "comparison": "79fe12c74710ff8093534086c980f34c6e66c2d8de5b0a0ab20a5ce1ce908390"
+}

@@ -1,0 +1,3167 @@
+{
+  "study": {
+    "schemaVersion": "sep/1",
+    "id": "liu",
+    "title": "When priority changes feasibility",
+    "source": {
+      "authors": "C. L. Liu & James W. Layland",
+      "year": 1973,
+      "title": "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment",
+      "identifier": "10.1145/321738.321743",
+      "location": "JACM 20(1) \u00b7 Fig. 2(a\u2013c) and accompanying text",
+      "url": "https://doi.org/10.1145/321738.321743"
+    },
+    "claim": {
+      "id": "liu-01",
+      "statement": "With periods 2 and 5 and C\u2081 = 1, raising C\u2082 to 2 preserves feasibility under rate-monotonic priority. Reversing priority causes a deadline miss.",
+      "type": "computational",
+      "equation": "R\u1d62 = C\u1d62 + \u03a3\u2c7c\u2208hp(i) \u2308R\u1d62 / T\u2c7c\u2309 C\u2c7c",
+      "requires": "Compare the published feasibility pattern with the Chronos event engine, Python tick oracle and integer time-demand test.",
+      "falsifier": "Any contrary miss classification or oracle tick disagreement rejects this reproduction.",
+      "review": "manual interpretation",
+      "parameterOrigin": "Fig. 2 and its text give periods and costs. We choose integer ticks, horizon 10 and the extra overload and EDF cases. RTA is a separate modern check."
+    },
+    "model_spec": {
+      "geometry": "One processor, A and B, D = T, no blocking",
+      "excitation": "Periodic releases from tick zero, B first for FP",
+      "solver": "chronos/5646a26",
+      "benchmarks": "Any contrary miss classification or oracle tick disagreement rejects this reproduction.",
+      "assumptions": [
+        "One fully preemptive processor",
+        "Independent periodic tasks with synchronous releases",
+        "Implicit deadlines, fixed costs and no blocking, jitter or overhead"
+      ],
+      "units": {
+        "policy": "enum",
+        "cost": "ticks",
+        "periodA": "ticks",
+        "periodB": "ticks",
+        "costA": "ticks",
+        "horizon": "ticks"
+      },
+      "parameters": [
+        {
+          "policy": "RM",
+          "cost": 1,
+          "periodA": 2,
+          "periodB": 5,
+          "costA": 1,
+          "horizon": 10
+        },
+        {
+          "policy": "RM",
+          "cost": 2,
+          "periodA": 2,
+          "periodB": 5,
+          "costA": 1,
+          "horizon": 10
+        },
+        {
+          "policy": "RM",
+          "cost": 3,
+          "periodA": 2,
+          "periodB": 5,
+          "costA": 1,
+          "horizon": 10
+        },
+        {
+          "policy": "FP",
+          "cost": 1,
+          "periodA": 2,
+          "periodB": 5,
+          "costA": 1,
+          "horizon": 10
+        },
+        {
+          "policy": "FP",
+          "cost": 2,
+          "periodA": 2,
+          "periodB": 5,
+          "costA": 1,
+          "horizon": 10
+        },
+        {
+          "policy": "EDF",
+          "cost": 2,
+          "periodA": 2,
+          "periodB": 5,
+          "costA": 1,
+          "horizon": 10
+        },
+        {
+          "policy": "EDF",
+          "cost": 3,
+          "periodA": 2,
+          "periodB": 5,
+          "costA": 1,
+          "horizon": 10
+        }
+      ]
+    },
+    "limitations": [
+      "One hyperperiod of integer releases, drained to completion. No hardware timing.",
+      "An example cannot establish optimality. The RM utilization bound is sufficient only. EDF is an extension."
+    ],
+    "hypothesis": "How much blocking suffices to break feasibility at U = 0.9? Design a lock workload and test it outside the independent-task theorem."
+  },
+  "execution": {
+    "commit": "624230e522d094ea8342391dd35fe1ca59703340",
+    "files": {
+      "field-lab/run.cjs": "bf313035fcb8f863ec2fcffa9c151f1806a07f022a753287fc08088940eaa051",
+      "field-lab/yee.js": "e890f0a46510a452b3f932363554adb139a8dea9805a2b369a095cc5d828514d",
+      "formulas.py": "236fc62e6081565d64aafcc8e8862be600a87108d7ed12f962d98a8efe9b92bd",
+      "ingest.py": "38832ecd3fe8f169e83ea08851bc4e5d3765949e521d514046889e08c5ba7d48",
+      "journal.py": "8a1ba5c7d8ba32ce54133483aa9130c85abfb7fa0e09deed04d15c1e8e868663",
+      "protocol.py": "9782e14e2c5d278a95cf6d5689ed3b54e5cd1d70ed6899c123060386d39c1a45",
+      "requirements.lock": "0cb2c6e5ab562b2a88d06af4dc580f0050c89ee5d05cb79046e694520d20c677",
+      "studies/criteria.json": "af09596df320cefd4a28450dc80b1e4d481701654f7058d53cf12432c4fb80e0",
+      "studies/liu/model_spec.yaml": "ab1ac767601d28b9dfd43bfb8c65f7f0205b04b28ef352f599201d4a3c8e1f36",
+      "studies/schneider/model_spec.yaml": "b010e3b468db60f9fc0de8c9909a15fd20e1707613c408f60c4e742837f79f05",
+      "study.py": "ce3bd1e3a74496e7510ae868a9f1869d74b6c1da3ce91770403de7e9e73afe7e",
+      "vendor/agent_trace/__init__.py": "856fcc0d3117d6c02cbc04534544914f6267993f331e0f99c98c90ee9b9aefdd",
+      "vendor/agent_trace/contracts.py": "cecd86d2ec6b816c3f5e2910f3109d7762c795946a8321ac611ba135ba7983bb",
+      "vendor/agent_trace/storage.py": "87919af162ead91141f125ac68ae5609c6da3d0dce1161617ab7a7b1a6ea4404",
+      "vendor/chronos/cli/run.mjs": "7fc3da2d914770ae178a012e1da134721d6a3f5b3e05ec4b26f4175aa7f5afcb",
+      "vendor/chronos/packages/scheduler-core/src/analysis.ts": "eca004afcf9184c91401fff86f1384ee6cfbf52b7f77c01efad149ce2146cddb",
+      "vendor/chronos/packages/scheduler-core/src/simulate.ts": "de3933bed99abccc29e0de8dbaefcc1b3233a022d43c93c8d654c863c93b53aa",
+      "vendor/chronos/packages/scheduler-core/src/types.ts": "c2b0f2ebe952fdf10dd1d9c107eaa9ca1ad7716f2210f93738fb60538a8ab99e",
+      "vendor/chronos/packages/scheduler-core/src/validate.ts": "687b32e695d9361363d0c64a1d9800b0b2f00f391f488d4e98484115d7bd7c2f",
+      "vendor/chronos/tests/oracle.py": "543a3e311b25ba787a0232b3955e261f890fe7b733d954670a1cc84a10ca6905",
+      "vendor/neil/cst_runner.py": "f413b6d7a6a92e6963df491dbf20d884344a7adad042765200770c81b6d53e34",
+      "vendor/neil/falsify_template.py": "eada22efcde8551a5f75ba8b15ab96a3711a0e17dae443ca326fe2cb93e96223",
+      "vendor/neil/paper_compare.py": "42fe11e5eb6c359c9edb95cdf5cae2069c921d9c7ed82c6240857307c34fbe5b"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "node": "v24.22.3",
+      "sympy": "1.14.0",
+      "pydantic": "2.13.4",
+      "mpmath": "1.3.0"
+    },
+    "started": "2026-12-05T07:37:22.822694+00:00",
+    "seconds": 0.15486164300091332,
+    "seed": null,
+    "state": "SUCCEEDED",
+    "trace": {
+      "schema": "science-trace/1",
+      "input": "aafd155c62d172711cd5f89b441094019b7b1fae1f5ea12a54bc09810e41f4d0",
+      "provider": "local deterministic",
+      "events": [
+        {
+          "calls": 0,
+          "code": "opened",
+          "operation": "read local specification",
+          "parent": null,
+          "seq": 1,
+          "stage": "state",
+          "state": "PENDING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "b538187d940346d79a09500e3884ef8d8789134af6b904fdb43653b440d24f2c"
+        },
+        {
+          "calls": 0,
+          "code": "started",
+          "operation": "read local specification",
+          "parent": 1,
+          "seq": 2,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "6133e58158054a0d42e9da182b2b8c4ff25070d19bd4dc7f8d0c8c352f9589cf"
+        },
+        {
+          "calls": 0,
+          "code": "valid_observation",
+          "operation": "validate extraction",
+          "parent": 2,
+          "seq": 3,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "6f0066ec0d9762f7a9654fbd3c94e54412092a5a9a8275c0b4cc3dd45b89d704"
+        },
+        {
+          "calls": 0,
+          "code": "valid_observation",
+          "operation": "check formula",
+          "parent": 3,
+          "seq": 4,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "4f8e10f9ae256d90f308147f2c8dd30e06b518eac5e4c82f252dbb2f3f4a3f97"
+        },
+        {
+          "calls": 0,
+          "code": "begin_plan",
+          "operation": "compile experiment",
+          "parent": 4,
+          "seq": 5,
+          "stage": "runtime",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "21a08c2b577ee34faa46aadeb1d8f363cf918703a5a54cc85348ef7b4453badd"
+        },
+        {
+          "calls": 0,
+          "code": "allow_read",
+          "operation": "authorize backend",
+          "parent": 5,
+          "seq": 6,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "402e1174db25b4df23dd613f9f03cede2ebde549efb95229ab6e681d6106da6f"
+        },
+        {
+          "calls": 0,
+          "code": "await_tool",
+          "operation": "execute solver",
+          "parent": 6,
+          "seq": 7,
+          "stage": "state",
+          "state": "WAITING_TOOL",
+          "tokens": 0,
+          "tool": null,
+          "hash": "b18e1ec21e999557ce00633d6340a8ff1d3df28bff3620cd72e46dbae56a66df"
+        },
+        {
+          "calls": 1,
+          "code": "dispatch",
+          "operation": "execute solver",
+          "parent": 7,
+          "seq": 8,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 0,
+          "tool": null,
+          "hash": "db99c6befae1cd5b87166382c7da97934c9309d85790892a42d4e5ce2ee17e06"
+        },
+        {
+          "calls": 1,
+          "code": "resume",
+          "operation": "execute solver",
+          "parent": 8,
+          "seq": 9,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "41466ab8ca5afc0371628e98991debb68963b9b943df736703a922fd58db13d0"
+        },
+        {
+          "calls": 1,
+          "code": "valid_observation",
+          "operation": "parse observations",
+          "parent": 9,
+          "seq": 10,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "3c5036b6e9b6af028f02d278148167213bce96ca7c49e0a037883c3369470c37"
+        },
+        {
+          "calls": 1,
+          "code": "evidence_present",
+          "operation": "compare evidence",
+          "parent": 10,
+          "seq": 11,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null,
+          "hash": "86e0105d1ad071e1f67f626029391b6583a26ce5d987be0c7aec9421f2c6373b"
+        },
+        {
+          "calls": 1,
+          "code": "complete",
+          "operation": "assemble manifest",
+          "parent": 11,
+          "seq": 12,
+          "stage": "state",
+          "state": "SUCCEEDED",
+          "tokens": 0,
+          "tool": null,
+          "hash": "8632b3583d61f49cd9627553fa3b7f17efde303ed83fde7990af952c24eb1dab"
+        }
+      ]
+    }
+  },
+  "observations": [
+    {
+      "workload": {
+        "version": 1,
+        "tasks": [
+          {
+            "id": "A",
+            "T": 2,
+            "C": 1,
+            "D": 2,
+            "offset": 0,
+            "priority": 2
+          },
+          {
+            "id": "B",
+            "T": 5,
+            "C": 1,
+            "D": 5,
+            "offset": 0,
+            "priority": 1
+          }
+        ],
+        "policy": "RM",
+        "horizon": 10,
+        "unit": "ticks"
+      },
+      "result": {
+        "source": "simulation",
+        "jobs": [
+          {
+            "id": "A",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 2,
+            "finish": 1,
+            "start": 0,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 2,
+            "nominal": 2,
+            "release": 2,
+            "deadline": 4,
+            "finish": 3,
+            "start": 2,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 3,
+            "nominal": 4,
+            "release": 4,
+            "deadline": 6,
+            "finish": 5,
+            "start": 4,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 4,
+            "nominal": 6,
+            "release": 6,
+            "deadline": 8,
+            "finish": 7,
+            "start": 6,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 5,
+            "nominal": 8,
+            "release": 8,
+            "deadline": 10,
+            "finish": 9,
+            "start": 8,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 5,
+            "finish": 2,
+            "start": 1,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 2,
+            "nominal": 5,
+            "release": 5,
+            "deadline": 10,
+            "finish": 6,
+            "start": 5,
+            "executed": 1,
+            "blockedFor": 0
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 1,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 1,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 2,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 2,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 2,
+            "event": "release",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 2,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 3,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 4,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 4,
+            "event": "release",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 4,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 5,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 5,
+            "event": "deadline_met",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 5,
+            "event": "release",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 6,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 6,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 6,
+            "event": "release",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 6,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 7,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 8,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 8,
+            "event": "release",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 8,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 9,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Execution budget exhausted."
+          }
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "id": "A",
+            "seq": 1
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "id": "A",
+            "seq": 2
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "id": null,
+            "seq": null
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "id": "A",
+            "seq": 3
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "id": "A",
+            "seq": 4
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "id": null,
+            "seq": null
+          },
+          {
+            "start": 8,
+            "end": 9,
+            "id": "A",
+            "seq": 5
+          }
+        ],
+        "end": 9,
+        "misses": 0,
+        "preemptions": 0,
+        "busy": 7,
+        "analysis": {
+          "utilization": 0.7,
+          "rmBound": 0.8284271247461901,
+          "rmTest": "sufficient",
+          "edfTest": "feasible",
+          "rta": [
+            {
+              "id": "A",
+              "D": 2,
+              "status": "within",
+              "value": 1,
+              "steps": [
+                1
+              ]
+            },
+            {
+              "id": "B",
+              "D": 5,
+              "status": "within",
+              "value": 2,
+              "steps": [
+                1,
+                2
+              ]
+            }
+          ],
+          "rtaNote": "Independent critical-instant bound; fixed offsets can be less demanding."
+        }
+      },
+      "oracle": [
+        7,
+        9,
+        0,
+        2
+      ],
+      "id": "liu-01-1",
+      "kind": "simulation",
+      "expectedMiss": false
+    },
+    {
+      "workload": {
+        "version": 1,
+        "tasks": [
+          {
+            "id": "A",
+            "T": 2,
+            "C": 1,
+            "D": 2,
+            "offset": 0,
+            "priority": 2
+          },
+          {
+            "id": "B",
+            "T": 5,
+            "C": 2,
+            "D": 5,
+            "offset": 0,
+            "priority": 1
+          }
+        ],
+        "policy": "RM",
+        "horizon": 10,
+        "unit": "ticks"
+      },
+      "result": {
+        "source": "simulation",
+        "jobs": [
+          {
+            "id": "A",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 2,
+            "finish": 1,
+            "start": 0,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 2,
+            "nominal": 2,
+            "release": 2,
+            "deadline": 4,
+            "finish": 3,
+            "start": 2,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 3,
+            "nominal": 4,
+            "release": 4,
+            "deadline": 6,
+            "finish": 5,
+            "start": 4,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 4,
+            "nominal": 6,
+            "release": 6,
+            "deadline": 8,
+            "finish": 7,
+            "start": 6,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 5,
+            "nominal": 8,
+            "release": 8,
+            "deadline": 10,
+            "finish": 9,
+            "start": 8,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 5,
+            "finish": 4,
+            "start": 1,
+            "executed": 2,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 2,
+            "nominal": 5,
+            "release": 5,
+            "deadline": 10,
+            "finish": 8,
+            "start": 5,
+            "executed": 2,
+            "blockedFor": 0
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 1,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 1,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 2,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 2,
+            "event": "release",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 2,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "CPU reassigned to A#2."
+          },
+          {
+            "time": 2,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 3,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 3,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 4,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 4,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 4,
+            "event": "release",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 4,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 5,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 5,
+            "event": "deadline_met",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 5,
+            "event": "release",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 6,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 6,
+            "event": "release",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 6,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "CPU reassigned to A#4."
+          },
+          {
+            "time": 6,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 7,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 7,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 8,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 8,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 8,
+            "event": "release",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 8,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 9,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Execution budget exhausted."
+          }
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "id": "A",
+            "seq": 1
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "id": "A",
+            "seq": 2
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "id": "A",
+            "seq": 3
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "id": "A",
+            "seq": 4
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 8,
+            "end": 9,
+            "id": "A",
+            "seq": 5
+          }
+        ],
+        "end": 9,
+        "misses": 0,
+        "preemptions": 2,
+        "busy": 9,
+        "analysis": {
+          "utilization": 0.9,
+          "rmBound": 0.8284271247461901,
+          "rmTest": "inconclusive",
+          "edfTest": "feasible",
+          "rta": [
+            {
+              "id": "A",
+              "D": 2,
+              "status": "within",
+              "value": 1,
+              "steps": [
+                1
+              ]
+            },
+            {
+              "id": "B",
+              "D": 5,
+              "status": "within",
+              "value": 4,
+              "steps": [
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "rtaNote": "Independent critical-instant bound; fixed offsets can be less demanding."
+        }
+      },
+      "oracle": [
+        7,
+        9,
+        0,
+        2
+      ],
+      "id": "liu-01-2",
+      "kind": "simulation",
+      "expectedMiss": false
+    },
+    {
+      "workload": {
+        "version": 1,
+        "tasks": [
+          {
+            "id": "A",
+            "T": 2,
+            "C": 1,
+            "D": 2,
+            "offset": 0,
+            "priority": 2
+          },
+          {
+            "id": "B",
+            "T": 5,
+            "C": 3,
+            "D": 5,
+            "offset": 0,
+            "priority": 1
+          }
+        ],
+        "policy": "RM",
+        "horizon": 10,
+        "unit": "ticks"
+      },
+      "result": {
+        "source": "simulation",
+        "jobs": [
+          {
+            "id": "A",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 2,
+            "finish": 1,
+            "start": 0,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 2,
+            "nominal": 2,
+            "release": 2,
+            "deadline": 4,
+            "finish": 3,
+            "start": 2,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 3,
+            "nominal": 4,
+            "release": 4,
+            "deadline": 6,
+            "finish": 5,
+            "start": 4,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 4,
+            "nominal": 6,
+            "release": 6,
+            "deadline": 8,
+            "finish": 7,
+            "start": 6,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 5,
+            "nominal": 8,
+            "release": 8,
+            "deadline": 10,
+            "finish": 9,
+            "start": 8,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 5,
+            "finish": 6,
+            "start": 1,
+            "executed": 3,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 2,
+            "nominal": 5,
+            "release": 5,
+            "deadline": 10,
+            "finish": 11,
+            "start": 7,
+            "executed": 3,
+            "blockedFor": 0
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 1,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 1,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 2,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 2,
+            "event": "release",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 2,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "CPU reassigned to A#2."
+          },
+          {
+            "time": 2,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 3,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 3,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 4,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 4,
+            "event": "release",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 4,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "CPU reassigned to A#3."
+          },
+          {
+            "time": 4,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 5,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 5,
+            "event": "deadline_missed",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Absolute deadline reached with unfinished work."
+          },
+          {
+            "time": 5,
+            "event": "release",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 6,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 6,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 6,
+            "event": "release",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 6,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 7,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 7,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 8,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 8,
+            "event": "release",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 8,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "CPU reassigned to A#5."
+          },
+          {
+            "time": 8,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 9,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 9,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by RM at this scheduling instant."
+          },
+          {
+            "time": 10,
+            "event": "deadline_missed",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Absolute deadline reached with unfinished work."
+          },
+          {
+            "time": 10,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 11,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          }
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "id": "A",
+            "seq": 1
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "id": "A",
+            "seq": 2
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "id": "A",
+            "seq": 3
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "id": "A",
+            "seq": 4
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 8,
+            "end": 9,
+            "id": "A",
+            "seq": 5
+          },
+          {
+            "start": 9,
+            "end": 11,
+            "id": "B",
+            "seq": 2
+          }
+        ],
+        "end": 11,
+        "misses": 2,
+        "preemptions": 3,
+        "busy": 11,
+        "analysis": {
+          "utilization": 1.1,
+          "rmBound": 0.8284271247461901,
+          "rmTest": "inconclusive",
+          "edfTest": "over capacity",
+          "rta": [
+            {
+              "id": "A",
+              "D": 2,
+              "status": "within",
+              "value": 1,
+              "steps": [
+                1
+              ]
+            },
+            {
+              "id": "B",
+              "D": 5,
+              "status": "exceeds",
+              "value": 6,
+              "steps": [
+                3,
+                5,
+                6
+              ]
+            }
+          ],
+          "rtaNote": "Independent critical-instant bound; fixed offsets can be less demanding."
+        }
+      },
+      "oracle": [
+        7,
+        11,
+        2,
+        2
+      ],
+      "id": "liu-01-3",
+      "kind": "simulation",
+      "expectedMiss": true
+    },
+    {
+      "workload": {
+        "version": 1,
+        "tasks": [
+          {
+            "id": "A",
+            "T": 2,
+            "C": 1,
+            "D": 2,
+            "offset": 0,
+            "priority": 2
+          },
+          {
+            "id": "B",
+            "T": 5,
+            "C": 1,
+            "D": 5,
+            "offset": 0,
+            "priority": 1
+          }
+        ],
+        "policy": "FP",
+        "horizon": 10,
+        "unit": "ticks"
+      },
+      "result": {
+        "source": "simulation",
+        "jobs": [
+          {
+            "id": "A",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 2,
+            "finish": 2,
+            "start": 1,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 2,
+            "nominal": 2,
+            "release": 2,
+            "deadline": 4,
+            "finish": 3,
+            "start": 2,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 3,
+            "nominal": 4,
+            "release": 4,
+            "deadline": 6,
+            "finish": 5,
+            "start": 4,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 4,
+            "nominal": 6,
+            "release": 6,
+            "deadline": 8,
+            "finish": 7,
+            "start": 6,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 5,
+            "nominal": 8,
+            "release": 8,
+            "deadline": 10,
+            "finish": 9,
+            "start": 8,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 5,
+            "finish": 1,
+            "start": 0,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 2,
+            "nominal": 5,
+            "release": 5,
+            "deadline": 10,
+            "finish": 6,
+            "start": 5,
+            "executed": 1,
+            "blockedFor": 0
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 1,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 1,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 2,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 2,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 2,
+            "event": "release",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 2,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 3,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 4,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 4,
+            "event": "release",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 4,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 5,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 5,
+            "event": "deadline_met",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 5,
+            "event": "release",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 6,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 6,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 6,
+            "event": "release",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 6,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 7,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 8,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 8,
+            "event": "release",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 8,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 9,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Execution budget exhausted."
+          }
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "id": "A",
+            "seq": 1
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "id": "A",
+            "seq": 2
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "id": null,
+            "seq": null
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "id": "A",
+            "seq": 3
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "id": "A",
+            "seq": 4
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "id": null,
+            "seq": null
+          },
+          {
+            "start": 8,
+            "end": 9,
+            "id": "A",
+            "seq": 5
+          }
+        ],
+        "end": 9,
+        "misses": 0,
+        "preemptions": 0,
+        "busy": 7,
+        "analysis": {
+          "utilization": 0.7,
+          "rmBound": 0.8284271247461901,
+          "rmTest": "outside assumptions",
+          "edfTest": "feasible",
+          "rta": [
+            {
+              "id": "B",
+              "D": 5,
+              "status": "within",
+              "value": 1,
+              "steps": [
+                1
+              ]
+            },
+            {
+              "id": "A",
+              "D": 2,
+              "status": "within",
+              "value": 2,
+              "steps": [
+                1,
+                2
+              ]
+            }
+          ],
+          "rtaNote": "Independent critical-instant bound; fixed offsets can be less demanding."
+        }
+      },
+      "oracle": [
+        7,
+        9,
+        0,
+        2
+      ],
+      "id": "liu-01-4",
+      "kind": "simulation",
+      "expectedMiss": false
+    },
+    {
+      "workload": {
+        "version": 1,
+        "tasks": [
+          {
+            "id": "A",
+            "T": 2,
+            "C": 1,
+            "D": 2,
+            "offset": 0,
+            "priority": 2
+          },
+          {
+            "id": "B",
+            "T": 5,
+            "C": 2,
+            "D": 5,
+            "offset": 0,
+            "priority": 1
+          }
+        ],
+        "policy": "FP",
+        "horizon": 10,
+        "unit": "ticks"
+      },
+      "result": {
+        "source": "simulation",
+        "jobs": [
+          {
+            "id": "A",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 2,
+            "finish": 3,
+            "start": 2,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 2,
+            "nominal": 2,
+            "release": 2,
+            "deadline": 4,
+            "finish": 4,
+            "start": 3,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 3,
+            "nominal": 4,
+            "release": 4,
+            "deadline": 6,
+            "finish": 5,
+            "start": 4,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 4,
+            "nominal": 6,
+            "release": 6,
+            "deadline": 8,
+            "finish": 8,
+            "start": 7,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 5,
+            "nominal": 8,
+            "release": 8,
+            "deadline": 10,
+            "finish": 9,
+            "start": 8,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 5,
+            "finish": 2,
+            "start": 0,
+            "executed": 2,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 2,
+            "nominal": 5,
+            "release": 5,
+            "deadline": 10,
+            "finish": 7,
+            "start": 5,
+            "executed": 2,
+            "blockedFor": 0
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 2,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 2,
+            "event": "deadline_missed",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Absolute deadline reached with unfinished work."
+          },
+          {
+            "time": 2,
+            "event": "release",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 2,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 3,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 3,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 4,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 4,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 4,
+            "event": "release",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 4,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 5,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 5,
+            "event": "deadline_met",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 5,
+            "event": "release",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 6,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 6,
+            "event": "release",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 7,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 7,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 8,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 8,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 8,
+            "event": "release",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 8,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Selected by FP at this scheduling instant."
+          },
+          {
+            "time": 9,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Execution budget exhausted."
+          }
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 2,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "id": "A",
+            "seq": 1
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "id": "A",
+            "seq": 2
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "id": "A",
+            "seq": 3
+          },
+          {
+            "start": 5,
+            "end": 7,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "id": "A",
+            "seq": 4
+          },
+          {
+            "start": 8,
+            "end": 9,
+            "id": "A",
+            "seq": 5
+          }
+        ],
+        "end": 9,
+        "misses": 1,
+        "preemptions": 0,
+        "busy": 9,
+        "analysis": {
+          "utilization": 0.9,
+          "rmBound": 0.8284271247461901,
+          "rmTest": "outside assumptions",
+          "edfTest": "feasible",
+          "rta": [
+            {
+              "id": "B",
+              "D": 5,
+              "status": "within",
+              "value": 2,
+              "steps": [
+                2
+              ]
+            },
+            {
+              "id": "A",
+              "D": 2,
+              "status": "exceeds",
+              "value": 3,
+              "steps": [
+                1,
+                3
+              ]
+            }
+          ],
+          "rtaNote": "Independent critical-instant bound; fixed offsets can be less demanding."
+        }
+      },
+      "oracle": [
+        7,
+        9,
+        1,
+        2
+      ],
+      "id": "liu-01-5",
+      "kind": "simulation",
+      "expectedMiss": true
+    },
+    {
+      "workload": {
+        "version": 1,
+        "tasks": [
+          {
+            "id": "A",
+            "T": 2,
+            "C": 1,
+            "D": 2,
+            "offset": 0,
+            "priority": 2
+          },
+          {
+            "id": "B",
+            "T": 5,
+            "C": 2,
+            "D": 5,
+            "offset": 0,
+            "priority": 1
+          }
+        ],
+        "policy": "EDF",
+        "horizon": 10,
+        "unit": "ticks"
+      },
+      "result": {
+        "source": "simulation",
+        "jobs": [
+          {
+            "id": "A",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 2,
+            "finish": 1,
+            "start": 0,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 2,
+            "nominal": 2,
+            "release": 2,
+            "deadline": 4,
+            "finish": 3,
+            "start": 2,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 3,
+            "nominal": 4,
+            "release": 4,
+            "deadline": 6,
+            "finish": 5,
+            "start": 4,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 4,
+            "nominal": 6,
+            "release": 6,
+            "deadline": 8,
+            "finish": 7,
+            "start": 6,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 5,
+            "nominal": 8,
+            "release": 8,
+            "deadline": 10,
+            "finish": 9,
+            "start": 8,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 5,
+            "finish": 4,
+            "start": 1,
+            "executed": 2,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 2,
+            "nominal": 5,
+            "release": 5,
+            "deadline": 10,
+            "finish": 8,
+            "start": 5,
+            "executed": 2,
+            "blockedFor": 0
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 1,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 1,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 2,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 2,
+            "event": "release",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 2,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "CPU reassigned to A#2."
+          },
+          {
+            "time": 2,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 3,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 3,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 4,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 4,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 4,
+            "event": "release",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 4,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 5,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 5,
+            "event": "deadline_met",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 5,
+            "event": "release",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 6,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 6,
+            "event": "release",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 6,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "CPU reassigned to A#4."
+          },
+          {
+            "time": 6,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 7,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 7,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 8,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 8,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 8,
+            "event": "release",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 8,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 9,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Execution budget exhausted."
+          }
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "id": "A",
+            "seq": 1
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "id": "A",
+            "seq": 2
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "id": "A",
+            "seq": 3
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "id": "A",
+            "seq": 4
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 8,
+            "end": 9,
+            "id": "A",
+            "seq": 5
+          }
+        ],
+        "end": 9,
+        "misses": 0,
+        "preemptions": 2,
+        "busy": 9,
+        "analysis": {
+          "utilization": 0.9,
+          "rmBound": 0.8284271247461901,
+          "rmTest": "outside assumptions",
+          "edfTest": "feasible",
+          "rta": [],
+          "rtaNote": "Requires fixed, distinct priorities, constrained deadlines, zero jitter and independent tasks."
+        }
+      },
+      "oracle": [
+        7,
+        9,
+        0,
+        0
+      ],
+      "id": "liu-01-6",
+      "kind": "simulation",
+      "expectedMiss": false
+    },
+    {
+      "workload": {
+        "version": 1,
+        "tasks": [
+          {
+            "id": "A",
+            "T": 2,
+            "C": 1,
+            "D": 2,
+            "offset": 0,
+            "priority": 2
+          },
+          {
+            "id": "B",
+            "T": 5,
+            "C": 3,
+            "D": 5,
+            "offset": 0,
+            "priority": 1
+          }
+        ],
+        "policy": "EDF",
+        "horizon": 10,
+        "unit": "ticks"
+      },
+      "result": {
+        "source": "simulation",
+        "jobs": [
+          {
+            "id": "A",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 2,
+            "finish": 1,
+            "start": 0,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 2,
+            "nominal": 2,
+            "release": 2,
+            "deadline": 4,
+            "finish": 3,
+            "start": 2,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 3,
+            "nominal": 4,
+            "release": 4,
+            "deadline": 6,
+            "finish": 6,
+            "start": 5,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 4,
+            "nominal": 6,
+            "release": 6,
+            "deadline": 8,
+            "finish": 7,
+            "start": 6,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "A",
+            "seq": 5,
+            "nominal": 8,
+            "release": 8,
+            "deadline": 10,
+            "finish": 11,
+            "start": 10,
+            "executed": 1,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 1,
+            "nominal": 0,
+            "release": 0,
+            "deadline": 5,
+            "finish": 5,
+            "start": 1,
+            "executed": 3,
+            "blockedFor": 0
+          },
+          {
+            "id": "B",
+            "seq": 2,
+            "nominal": 5,
+            "release": 5,
+            "deadline": 10,
+            "finish": 10,
+            "start": 7,
+            "executed": 3,
+            "blockedFor": 0
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "release",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 0,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 1,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 1,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 2,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 2,
+            "event": "release",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 2,
+            "event": "preempt",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "CPU reassigned to A#2."
+          },
+          {
+            "time": 2,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 3,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 3,
+            "event": "resume",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 4,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 4,
+            "event": "release",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 5,
+            "event": "deadline_met",
+            "taskId": "B",
+            "seq": 1,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 5,
+            "event": "release",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 5,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 6,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 6,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 3,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 6,
+            "event": "release",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 6,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 7,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 7,
+            "event": "dispatch",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 8,
+            "event": "deadline_met",
+            "taskId": "A",
+            "seq": 4,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 8,
+            "event": "release",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Job enters the ready queue."
+          },
+          {
+            "time": 10,
+            "event": "finish",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Execution budget exhausted."
+          },
+          {
+            "time": 10,
+            "event": "deadline_met",
+            "taskId": "B",
+            "seq": 2,
+            "reason": "Job already completed by its deadline."
+          },
+          {
+            "time": 10,
+            "event": "deadline_missed",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Absolute deadline reached with unfinished work."
+          },
+          {
+            "time": 10,
+            "event": "dispatch",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Selected by EDF at this scheduling instant."
+          },
+          {
+            "time": 11,
+            "event": "finish",
+            "taskId": "A",
+            "seq": 5,
+            "reason": "Execution budget exhausted."
+          }
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "id": "A",
+            "seq": 1
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "id": "A",
+            "seq": 2
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "id": "B",
+            "seq": 1
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "id": "A",
+            "seq": 3
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "id": "A",
+            "seq": 4
+          },
+          {
+            "start": 7,
+            "end": 10,
+            "id": "B",
+            "seq": 2
+          },
+          {
+            "start": 10,
+            "end": 11,
+            "id": "A",
+            "seq": 5
+          }
+        ],
+        "end": 11,
+        "misses": 1,
+        "preemptions": 1,
+        "busy": 11,
+        "analysis": {
+          "utilization": 1.1,
+          "rmBound": 0.8284271247461901,
+          "rmTest": "outside assumptions",
+          "edfTest": "over capacity",
+          "rta": [],
+          "rtaNote": "Requires fixed, distinct priorities, constrained deadlines, zero jitter and independent tasks."
+        }
+      },
+      "oracle": [
+        7,
+        11,
+        1,
+        0
+      ],
+      "id": "liu-01-7",
+      "kind": "simulation",
+      "expectedMiss": true
+    }
+  ],
+  "formula": [
+    {
+      "name": "Above sufficient bound",
+      "method": "Exact radical comparison",
+      "domain": "Two periodic independent tasks, D = T",
+      "limit": "Only the trace and response-time test establish this example.",
+      "result": "True",
+      "expected": "True",
+      "passed": true
+    },
+    {
+      "name": "Response of B",
+      "method": "Substitution at the least fixed point from 2 \u2192 3 \u2192 4",
+      "domain": "T=(2,5), C=(1,2), A higher priority",
+      "limit": "No blocking or release jitter.",
+      "result": "4",
+      "expected": "4",
+      "passed": true
+    },
+    {
+      "name": "Utilization dimension",
+      "method": "SymPy SI cost/period ratio",
+      "domain": "Both measured in the same clock",
+      "limit": "Does not verify clock calibration.",
+      "result": "1",
+      "expected": "1",
+      "passed": true
+    }
+  ],
+  "verification": {
+    "status": "REPRODUCED UNDER STATED CONDITIONS",
+    "targets": {
+      "speedRelative": 0.01,
+      "reflectionAbsolute": 0.01,
+      "transmissionAbsolute": 0.01,
+      "powerAbsolute": 0.02,
+      "discreteComplexDistance": 0.003,
+      "modeFrequencyRelative": 0.01,
+      "orderMin": 1.85,
+      "orderMax": 2.15,
+      "exactTicks": 0,
+      "squareRelative": 0.01
+    },
+    "evidence": [
+      "analytical",
+      "simulation"
+    ],
+    "discrepancies": [],
+    "scope": "Selected integer cases only. EDF is an extension."
+  },
+  "hashes": {
+    "input": "aafd155c62d172711cd5f89b441094019b7b1fae1f5ea12a54bc09810e41f4d0",
+    "observations": "006641156b37ab7df2de3f199d0fe788de0eba5fd9ab0c5bd0ec5431260f84ca",
+    "payload": "f55b4d72150be5432d03b283f41168bd5bb1ee26a70b6a653f2d66792e7dd48e"
+  }
+}
