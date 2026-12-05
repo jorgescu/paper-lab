@@ -11,7 +11,11 @@ def exercise(page,lab,w):
     assert not errors,errors
     loc=page.locator
     def click(id):loc(id).click()
-    def choose(id,k):click(f'#{id} button[data-id="{k}"]')
+    def choose(id,k):
+        if id=='chain' and w<=700:
+            loc('#lens').select_option(str(k))
+            return
+        click(f'#{id} button[data-id="{k}"]')
     def fits():
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,lab)
     def export(id):
@@ -42,6 +46,8 @@ def exercise(page,lab,w):
         click('#coarse')
         assert 'Outside' in loc('#report').inner_text()
         assert len(export('save')['observation']['profile']['E'])==201
+        click('#spectrum')
+        assert loc('#response tbody tr').count()==9
         loc('#vS').fill('1.1')
         click('#params .primary')
         assert 'CFL' in loc('#error').inner_text()
@@ -55,6 +61,11 @@ def exercise(page,lab,w):
         assert '[19,' in loc('#cell').inner_text()
     else:
         assert 'Outside' in loc('#conclusion').inner_text()
+        choose('chain',0)
+        click('.dependencies [data-id="12"]')
+        assert 'control' in loc('#content').inner_text()
+        click('#back')
+        click('.dependencies [data-id="10"]')
         choose('cases',0)
         assert 'Outside' not in loc('#conclusion').inner_text()
         for i in range(7):

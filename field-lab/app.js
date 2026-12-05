@@ -86,6 +86,10 @@ function draw(){
   $('ts').value=num(t,2)+' ns';$('xp').value=num(idx*data.dx,3)+' m'
   $('ep').value=num(E[idx],4);$('hp').value=num(1000*H[idx],4)
   $('iter').value=n;$('flux').value=num(1000*E[idx]*H[idx],4)
+  if($('loop')){
+    const {left,volts}=virtualLoop(E,idx)
+    $('loop').textContent='Cell '+left+' · '+num(1000*volts,6)+' mV'
+  }
   if($('pos'))$('pos').textContent=num(Field.centroid(E,data.dx),3)+' m'
   for(const id of ['fields','heat']){
     const {g,w,h,line,label}=chart(id),left=49,right=w-26,bottom=h-25,heat=id==='heat',a=heat?13:35
@@ -157,7 +161,14 @@ function report(){
       'Residual outside the listed tolerance, unresolved bandwidth or contamination by wall returns.',
       'No physical measurements. This model omits lateral structure and material loss.'
     ])+'</details>'+raw('Unrounded diagnostics',d||rows)
+  if(i===1){
+    const area=document.createElement('section')
+    area.innerHTML='<button id="spectrum">Run carrier sweep</button><div id="response" class="flow"></div>'
+    $('report').querySelector('details').before(area)
+    $('spectrum').onclick=()=>spectrum(p)
+  }
   if(!rows){
+    $('report').insertAdjacentHTML('beforeend','<details><summary>Virtual pickup loop · Faraday law</summary><p>Imagine a stationary rectangular path one grid cell wide and 1 mm high in the xy plane, normal +z. Along that path the line integral is 0.001 m × (Eᵧ,right − Eᵧ,left). This uses no loading, shielding or sensor model. It does not predict a Drum Interlock fault or an actual terminal voltage. At the last node we use the previous cell.</p><output id="loop"></output></details>')
     draw()
     $('csv').onclick=()=>{
       const f=frames[frame]
@@ -197,3 +208,29 @@ window.addEventListener('resize',()=>redraw?.())
 document.addEventListener('visibilitychange',pause)
 start(1)
 if(location.hash==='#coarse')$('coarse').click()
+function spectrum(p){
+  const high=Math.min(900,.999*Field.c*1000*p.cells/(40*Math.sqrt(p.eps*p.mu)))
+  const low=Math.max(100,high/4)
+  if(high<=low){$('response').textContent='Insufficient frequency range. Refine the mesh.';return}
+  const start=performance.now(),date=new Date().toISOString()
+  const sweep=Array.from({length:9},(_,j)=>Field.run({...p,f:low+(high-low)*j/8},limits))
+  const seconds=(performance.now()-start)/1000
+  $('response').innerHTML='<p>Real electric reflection · nine independent packets. <span class="pink">Yee</span> · <span class="blue">dashed continuum</span>. Lines interpolate the samples. The carrier range stops above four cells per material wavelength.</p><canvas class="diag" id="responsePlot" aria-label="Carrier frequency response"></canvas>'+
+    table(['MHz','Cells / λ₂','Re Γ','Im Γ','Grid error','Continuum'],sweep.map(r=>[num(r.p.f,2),num(r.data.ppw,1),num(r.data.r[0]),num(r.data.r[1]),num(r.checks[3]?.error),pass(r.checks[0].passed)]))+
+    '<button id="saveSpectrum">Export sweep</button>'
+  function plot(){
+    const {w,h,line,label,g}=chart('responsePlot')
+    const expected=sweep[0].checks[0].expected,ys=sweep.map(r=>r.data.r[0])
+    const min=Math.min(...ys,expected)-.002,max=Math.max(...ys,expected)+.002
+    const x=j=>65+j*(w-108)/8,y=a=>h-38-(h-60)*(a-min)/(max-min)
+    for(const val of [min,(min+max)/2,max]){label(num(val,3),54,y(val)+4,dim,'right');line(x(0),y(val),x(8),y(val))}
+    label(num(low,1),x(0),h-9);label('MHz',x(4),h-9);label(num(high,1),x(8),h-9)
+    line(x(0),y(expected),x(8),y(expected),blue,[5,4],2)
+    ys.forEach((a,i)=>{
+      if(i)line(x(i-1),y(ys[i-1]),x(i),y(a),pink,[],2)
+      g.fillStyle=pink;g.beginPath();g.arc(x(i),y(a),3,0,7);g.fill()
+    })
+  }
+  $('saveSpectrum').onclick=()=>evidenceExport('spectrum.json',sweep.map(r=>r.p),sweep,date,seconds,diff(p,baseline))
+  redraw=()=>{draw();plot()};plot()
+}

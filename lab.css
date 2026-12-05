@@ -83,3 +83,8 @@ textarea{width:100%;min-height:180px;font:15px/1.45 var(--mono)}
 dl{display:block}dd{margin:4px 0 13px}.chain button{font-size:13px;padding:6px}.controls{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.compact{display:none}
+.compact select {width:auto;flex:1}
+.dependencies{display:flex;gap:12px;flex-wrap:wrap;border-left:2px solid var(--brand);padding-left:14px}
+.dependencies button{text-align:left}
+@media(max-width:700px){.side .chain{display:none}.side .compact{display:flex}}

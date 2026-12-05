@@ -9,7 +9,7 @@ function select(i){
   em=i===0;rec=em?db.schneider:db.liu;caseId=1
   const s=rec.study
   $('view').innerHTML=`<div class="papers"><aside class="side"><div class="tag">Epistemic Lens</div>
-    <div id="chain" class="chain" role="group" aria-label="Evidence dependencies"></div>
+    <label class="row compact">Epistemic Lens <select id="lens"></select></label><div id="chain" class="chain" role="group" aria-label="Evidence dependencies"></div>
     <div class="cite small">${refLink(s.source)}<br>${link('studies/'+s.id+'/model_spec.yaml','Study specification')}</div></aside>
     <article class="flow dossier"><div class="bar"><span class="tag pink">${s.claim.id} / ${s.claim.type}</span>
     <span class="status ${em?'warn':'good'}">${rec.verification.status}</span></div><h2>${s.title}</h2>
@@ -28,6 +28,8 @@ function show(k){
     ['Claim & source',s.source],['Assumptions',m.assumptions],['Equation',formula],
     ['Evidence',obs],['Execution',e.trace.events],['Discrepancies',v.discrepancies],['Counterfactual',m.parameters]]
   $('chain').innerHTML=buttons(nodes.map(([name,data],i)=>'<span>0'+(i+1)+'</span>'+name+(i===5?' · '+data.length:'')),k)
+  $('lens').innerHTML=nodes.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
+  $('lens').value=k;$('lens').onchange=()=>show(+$('lens').value)
   bind('chain',show);node=k;redraw=null
   $('modeLabel').textContent=k===6?'Browser · new run':'Recorded · evidence'
   const content=$('content')
@@ -37,6 +39,27 @@ function show(k){
     m.assumptions.join('. ')+'.','<span class="formula">'+c.equation+'</span>',c.parameterOrigin+raw('Parameters & units',m),
     record.id+' · '+v.scope,link(code,m.solver),c.requires+' '+link('study.py','Comparison code'),
     c.falsifier,s.limitations.join(' ')])+'</section>'
+  if(k===0){
+    const graph=document.createElement('section')
+    graph.className='panel pad'
+    graph.innerHTML='<div class="tag pink">'+c.id+' · dependencies</div>'+
+      '<div class="dependencies"><button data-id="1">'+m.assumptions.length+' assumptions</button><button data-id="2">'+formula.length+' formula checks</button><button data-id="4">'+m.solver+' · '+e.trace.events.length+' events</button></div>'+
+      '<p>↓ Observations produced by this execution</p><div class="dependencies">'+obs.map((o,i)=>
+        '<button data-id="'+(10+i)+'">'+o.id+'<br><small>'+(em?o.p.kind+' · '+o.p.cells+' cells':o.workload.policy+' · C₂ '+o.workload.tasks[1].C)+'</small></button>').join('')+
+      '</div><p>↓ Verification under the stated assumptions</p><button data-id="5">'+v.discrepancies.length+' discrepancies · '+s.limitations.length+' limitations</button>'
+    graph.onclick=event=>{
+      const b=event.target.closest('button')
+      if(!b)return
+      const i=+b.dataset.id
+      if(i<10)show(i)
+      else if(em&&i>=12){
+        const control=obs[i-10]
+        content.innerHTML='<h3>'+control.id+' · original '+control.p.kind+' control</h3>'+matrix(control.checks)+raw('Control evidence',control)+'<button id="back">Back to claim</button>'
+        $('back').onclick=()=>show(0)
+      }else{caseId=i-10;show(3)}
+    }
+    content.prepend(graph)
+  }
   if(k===1)content.innerHTML='<div class="panel pad"><h3>Domain of the claim</h3>'+dl(m.assumptions.map((a,j)=>['0'+(j+1),a]))+
     '<h3>Parameter origin</h3><p>'+c.parameterOrigin+'</p><p>'+s.limitations.join(' ')+'</p>'+raw('Full specification',m)+'</div>'
   if(k===2)content.innerHTML='<section class="panel pad"><div class="formula">'+c.equation+'</div><p>'+
@@ -176,6 +199,10 @@ function gaps(){
   $('view').innerHTML='<section class="panel pad"><h2>Where do the models stop?</h2><p>Both studies compare an ideal model with a finite computation. Their applicability conditions differ. These are research hypotheses.</p>'+
     [db.schneider,db.liu].map(({study:s,verification:v})=>'<details open><summary>'+s.title+'</summary>'+
       dl([['Assumptions',s.model_spec.assumptions.join(' · ')],['Coverage',v.scope],['Gap',s.limitations.join(' ')],['Hypothesis',s.hypothesis]])+'</details>').join('')+'</section>'
+  const r=db.locality
+  $('view').insertAdjacentHTML('beforeend','<section class="panel pad below"><div class="tag blue">Machine Room · recorded control</div><h3>What stays fixed?</h3><p>Larger blocks help the adjacent read pattern, but that comparison increases capacity. Hold capacity at four bytes and alternate addresses 0 and 5. The one-line cache thrashes. These are exact cold-start traces of the Reed-8 direct-mapped cache model.</p>'+
+    table(['Address trace','Lines','Block · B','Capacity · B','Expected hits','Observed hits'],r.rows.map(x=>[x.addresses.join(' '),x.lines,x.block,x.lines*x.block,x.expected,x.hits]))+
+    '<a href="https://github.com/jorgescu/machine-room/blob/'+r.commit+'/packages/machine-core/cache.ts">Cache model ↗</a>'+raw('Trace and hashes',r)+'</section>')
 }
 window.addEventListener('resize',()=>redraw?.())
 select(0)

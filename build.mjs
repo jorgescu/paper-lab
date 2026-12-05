@@ -12,8 +12,8 @@ function chronos(){
 const parts=['field-lab','paper-lab']
 for(const [i,lab] of parts.entries()){
   if(process.argv[2]&&process.argv[2]!==lab)continue
-  const js=[file('common.js'),file('field-lab/yee.js'),...(i?[chronos(),file('paper-lab/import.js')]:[]),file(lab+'/app.js')].join('\n;\n')
-  const data=Object.fromEntries((i?['schneider','liu','evaluation']:['schneider','square']).map(f=>[f,JSON.parse(file('evidence/'+f+'.json'))]))
+  const js=[file('common.js'),file('field-lab/yee.js'),...(i?[chronos(),file('paper-lab/import.js')]:[file('field-lab/loop.js')]),file(lab+'/app.js')].join('\n;\n')
+  const data=Object.fromEntries((i?['schneider','liu','evaluation','locality']:['schneider','square']).map(f=>[f,JSON.parse(file('evidence/'+f+'.json'))]))
   const hash=createHash('sha256').update(js).digest('base64')
   const name=['Field Lab','Paper Lab'],tag=['Inspectable Electromagnetic Systems','From Scientific Claims to Executable Evidence'][i]
   const html=`<!doctype html>
