@@ -24,3 +24,7 @@ The default benchmark produced Re Γ = −0.330675 against −1/3. The coarse gr
 Read [the numerical method and external solvers](https://github.com/jorgescu/field-lab/blob/main/docs/physics.md) and [the upstream integration matrix](https://github.com/jorgescu/paper-lab/blob/main/docs/upstream.md). Native CST requires a licensed Windows installation and has not run here. Meep is a separate solver with a different model and units.
 
 Original work by Jorge. No outbound license is assigned to the original code. The unchanged Neil2DP runner retains its MIT notice in `vendor/neil/LICENSE`.
+
+![Field profile and space–time map](https://jorgescu.github.io/instruments/field-lab/preview.png)
+
+The [release ZIP](https://github.com/jorgescu/field-lab/releases/tag/v1.0.0) includes sources, the standalone page and screenshots. Unzip and open `dist/field-lab/index.html`. For offline navigation to Paper Lab, use the [joint package](https://github.com/jorgescu/paper-lab/releases/tag/v1.0.0).

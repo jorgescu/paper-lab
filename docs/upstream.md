@@ -1,0 +1,22 @@
+# Upstream integration
+
+Reviewed snapshot [Neil2DP/cst-paper-sim-skills · 92fce47d](https://github.com/Neil2DP/cst-paper-sim-skills/tree/92fce47d702ff37a655ec3d165c8eaffa70fc363). MIT, Copyright © 2026 Neil2DP. The original notice is in vendor/neil/LICENSE. Source files there retain the author's original language. [Inventory](audit.json) records all files in the pinned revision. The upstream model_spec.yaml appears as a fenced example in paper-parser, **not a standalone schema**. Our versioned JSON subset of YAML preserves geometry, excitation, solver, benchmarks and assumptions. It replaces free-form variables and tags with closed template parameters. The phase runner is study.py. No native agent skill runtime is required.
+
+| Skill | Original purpose and reused part | Adaptation, dependency and actual check | Status and boundary |
+|---|---|---|---|
+| em-simulation-pipeline | Sequential extraction, formula audit, model, solve, compare | Study → formula checks → compiled allowlist → CLI → evidence. Python and Node. Both reproduce commands and journal test | ADAPTED AND EXECUTED. No unattended CST phase |
+| paper-parser | Reviewed paper parameters, geometry and missing data in model_spec | Two hand-checked source locations. Local Poppler, Markdown and Crossref candidate extraction. Missing parameters block execution. PDF, ingestion and unit tests | ADAPTED AND EXECUTED. No OCR or automatic semantic parsing |
+| paper-formula-falsify | Checklist, flaw taxonomy, staged review and falsify_template.py | Execute unmodified examples 1–2 using NumPy, SciPy and Matplotlib. Add independent SymPy substitutions, domain checks and mesh sensitivity. Test through both SEP runs | ADAPTED AND EXECUTED. Template examples 3–4 are stubs and are not counted |
+| cst-automation | Select tool, isolate run and clean up | Local auth gate, separate worker, new directory, timeout and close. Probe rejects Linux. Remote launch, existing windows and process-killing helpers unused | BLOCKED BY EXTERNAL DEPENDENCY. Requires licensed workstation |
+| cst-modeling-guide | Background, metal walls, ports, mesh and monitors | Fixed WR-90 model. History capture test exercises real CSTRunner methods with an inert interface import. Cell count required | ADAPTED AND EXECUTED for history generation only. Native modeling unverified |
+| cst-em-sim | cst_runner.py | Original runner pinned by SHA-256, invoked by opt-in Windows worker. Two ports and two monitors tested in capture. Solver and exports require CST | INTEGRATED BUT UNVERIFIED for native execution |
+| cst-result-report | Comparison and output labeling | Execute paper_compare.hconcat with two locally computed spectral comparisons via Pillow. Font supplied by Matplotlib. Output hash in checks.json | EXECUTED for this template only. No CST S-parameters or copyrighted images |
+| em-verification | Align references, report deviations, investigate failures | Absolute complex errors, relative speed / frequency, exact ticks and common-time RMS. Coarse-grid regression and integrity tests | ADAPTED AND EXECUTED. Replaced generic percentages with declared criteria |
+| vision | Figure extraction through external API | No script or credentials used. Both source cases have textual numerical references | NOT APPLICABLE. No third-party uploads |
+| em-innovation | Compare assumptions, gaps, methods and possible experiments | Research gaps view uses the two manifests, scope and curated hypotheses, plus an independent locality control. Browser test opens the view | ADAPTED AND EXECUTED. No automated discovery or novelty claim |
+
+## Executed third-party controls
+
+Run `python paper-lab/upstream.py new-directory`. The original Hankel example gave effective ranks 17 and 1 at its relative cutoff. A separate example kept a projection fixed while changing the vector distance. These are synthetic controls, not verified mistakes in another paper. The two spectral plots are generated from our own observations and equations. [Receipt](../evidence/upstream/checks.json) · [comparison](../evidence/upstream/comparison.png).
+
+The upstream remote helpers, Ant.3 model, history repair, vision.js, other plotting templates and STEP import are outside the execution allowlist. Neither CST-native results nor physical measurements have been obtained. No antenna-specific acceptance threshold is transferred to a dielectric interface. The continuum and grid formulas share mathematical assumptions. They do not constitute two independent empirical datasets.
