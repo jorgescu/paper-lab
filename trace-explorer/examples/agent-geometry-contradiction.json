@@ -1,0 +1,313 @@
+{
+  "schema": "trace-envelope/1",
+  "source": {
+    "instrument": "agent",
+    "revision": "efbcff58c77696a2c712f6450a5af4677c61f8ff",
+    "adapter": "@systems-scenarios/agent-trace@1.1.0"
+  },
+  "execution": {
+    "id": "run:geo-contradiction/12/1-12",
+    "kind": "agent-run",
+    "detail": {
+      "fixture": "geo-contradiction",
+      "seed": 12,
+      "provider": "fake"
+    }
+  },
+  "clock": {
+    "domain": "agent",
+    "semantics": "Agent execution step: the sequence number of an immutable, hash-chained ledger event (src/agent_trace/storage.py). Causal position within the run, not wall-clock time; never conflated with scheduler ticks or database timestamps.",
+    "unit": "step"
+  },
+  "events": [
+    {
+      "id": "e0",
+      "order": 0,
+      "source_id": "agent",
+      "type": "opened",
+      "clock": {
+        "domain": "agent",
+        "step": 1
+      },
+      "status": "observed",
+      "payload": {
+        "calls": 0,
+        "tokens": 0,
+        "state": "PENDING",
+        "semantic": "run-opened"
+      },
+      "provenance": {
+        "ledger": "27eeac83bf422a8472078d9fa46ea25d97a5bea15a011bb83dd6191a0eebc474"
+      },
+      "evidence_ref": 0,
+      "label": "state · opened"
+    },
+    {
+      "id": "e1",
+      "order": 1,
+      "source_id": "agent",
+      "type": "started",
+      "clock": {
+        "domain": "agent",
+        "step": 2
+      },
+      "status": "observed",
+      "payload": {
+        "calls": 0,
+        "tokens": 0,
+        "state": "RUNNING",
+        "semantic": "run-started"
+      },
+      "provenance": {
+        "ledger": "f6865032d83627ca6acca7ec663d5dbefcc34fe541008c07b1952fef23a3f9f7"
+      },
+      "evidence_ref": 1,
+      "label": "state · started"
+    },
+    {
+      "id": "e2",
+      "order": 2,
+      "source_id": "agent",
+      "type": "begin_plan",
+      "clock": {
+        "domain": "agent",
+        "step": 3
+      },
+      "status": "observed",
+      "payload": {
+        "calls": 0,
+        "tokens": 0,
+        "state": "RUNNING",
+        "semantic": "plan-begun"
+      },
+      "provenance": {
+        "ledger": "f150eab7892a5759592aa07dfbb5235bd407930775fe23616d3b6a594508f259"
+      },
+      "evidence_ref": 2,
+      "label": "runtime · begin plan"
+    },
+    {
+      "id": "e3",
+      "order": 3,
+      "source_id": "agent",
+      "type": "decision",
+      "clock": {
+        "domain": "agent",
+        "step": 4
+      },
+      "status": "observed",
+      "payload": {
+        "calls": 1,
+        "tokens": 4,
+        "tool": "geometry.verify",
+        "state": "RUNNING",
+        "semantic": "model-decision"
+      },
+      "provenance": {
+        "ledger": "c96be879893fd8e383f1e19144dcca4307f20a3c4d13b267c4f47b3f617e645f"
+      },
+      "evidence_ref": 3,
+      "label": "model · decision · geometry.verify"
+    },
+    {
+      "id": "e4",
+      "order": 4,
+      "source_id": "agent",
+      "type": "allow_read",
+      "clock": {
+        "domain": "agent",
+        "step": 5
+      },
+      "status": "observed",
+      "causal_parent": "e3",
+      "payload": {
+        "calls": 1,
+        "tokens": 4,
+        "tool": "geometry.verify",
+        "state": "RUNNING",
+        "semantic": "read-allowed"
+      },
+      "provenance": {
+        "ledger": "8fc2d605919ffb7b841155bea820a61df6f9bb9f6017b138b0fbe64c8baa0670"
+      },
+      "evidence_ref": 4,
+      "label": "policy · allow read · geometry.verify"
+    },
+    {
+      "id": "e5",
+      "order": 5,
+      "source_id": "agent",
+      "type": "await_tool",
+      "clock": {
+        "domain": "agent",
+        "step": 6
+      },
+      "status": "observed",
+      "causal_parent": "e4",
+      "payload": {
+        "calls": 1,
+        "tokens": 4,
+        "state": "WAITING_TOOL",
+        "semantic": "await-tool"
+      },
+      "provenance": {
+        "ledger": "4b3b59a03a50f074f67b63f93e9e32a8c18106a9b7d0a0786bb02f4703fb574f"
+      },
+      "evidence_ref": 5,
+      "label": "state · await tool"
+    },
+    {
+      "id": "e6",
+      "order": 6,
+      "source_id": "agent",
+      "type": "dispatch",
+      "clock": {
+        "domain": "agent",
+        "step": 7
+      },
+      "status": "observed",
+      "causal_parent": "e4",
+      "payload": {
+        "calls": 2,
+        "tokens": 4,
+        "tool": "geometry.verify",
+        "state": "WAITING_TOOL",
+        "semantic": "tool-dispatched"
+      },
+      "provenance": {
+        "ledger": "4788c8d4bb454d730677ce6a72939795795b3ed6560839e1578688ddf078732d"
+      },
+      "evidence_ref": 6,
+      "label": "tool · dispatch · geometry.verify"
+    },
+    {
+      "id": "e7",
+      "order": 7,
+      "source_id": "agent",
+      "type": "valid_observation",
+      "clock": {
+        "domain": "agent",
+        "step": 8
+      },
+      "status": "observed",
+      "causal_parent": "e6",
+      "payload": {
+        "calls": 2,
+        "tokens": 4,
+        "tool": "geometry.verify",
+        "state": "WAITING_TOOL",
+        "semantic": "valid-observation"
+      },
+      "provenance": {
+        "ledger": "3cff96d04614b2a0d55baf6515fda419cb8f2cace863a2006856a537bf33ffe0"
+      },
+      "evidence_ref": 7,
+      "label": "validator · valid observation · geometry.verify"
+    },
+    {
+      "id": "e8",
+      "order": 8,
+      "source_id": "agent",
+      "type": "resume",
+      "clock": {
+        "domain": "agent",
+        "step": 9
+      },
+      "status": "observed",
+      "causal_parent": "e7",
+      "payload": {
+        "calls": 2,
+        "tokens": 4,
+        "state": "RUNNING",
+        "semantic": "execution-resumed"
+      },
+      "provenance": {
+        "ledger": "ba3de7ca9672a691af27e325a33ac0dcb90f14c7d68e61d4193b004c5233d86b"
+      },
+      "evidence_ref": 8,
+      "label": "state · resume"
+    },
+    {
+      "id": "e9",
+      "order": 9,
+      "source_id": "agent",
+      "type": "answer",
+      "clock": {
+        "domain": "agent",
+        "step": 10
+      },
+      "status": "observed",
+      "causal_parent": "e7",
+      "payload": {
+        "calls": 3,
+        "tokens": 8,
+        "state": "RUNNING",
+        "semantic": "model-answer"
+      },
+      "provenance": {
+        "ledger": "11c618192eb6ca6dc32b15c703f3176ff3d7122336219c46e8f3caadab41c9fb"
+      },
+      "evidence_ref": 9,
+      "label": "model · answer"
+    },
+    {
+      "id": "e10",
+      "order": 10,
+      "source_id": "agent",
+      "type": "no_evidence",
+      "clock": {
+        "domain": "agent",
+        "step": 11
+      },
+      "status": "observed",
+      "causal_parent": "e9",
+      "payload": {
+        "calls": 3,
+        "tokens": 8,
+        "state": "RUNNING",
+        "semantic": "no-evidence"
+      },
+      "provenance": {
+        "ledger": "93210af29e73feafb8c7ce9bb6a0aebbd31738031d9a4764bed92a7734f82042"
+      },
+      "evidence_ref": 10,
+      "label": "validator · no evidence"
+    },
+    {
+      "id": "e11",
+      "order": 11,
+      "source_id": "agent",
+      "type": "missing_evidence",
+      "clock": {
+        "domain": "agent",
+        "step": 12
+      },
+      "status": "observed",
+      "causal_parent": "e10",
+      "payload": {
+        "calls": 3,
+        "tokens": 8,
+        "state": "FAILED",
+        "semantic": "missing-evidence"
+      },
+      "provenance": {
+        "ledger": "9395a7e682f2b65a9eece5db62e76886c59ac402c892b3a571fd7cf0cb2e808c"
+      },
+      "evidence_ref": 11,
+      "label": "state · missing evidence"
+    }
+  ],
+  "summary": {
+    "seed": 12,
+    "provider": "fake",
+    "state": "FAILED",
+    "effects": 0,
+    "calendar_dispatches": 0
+  },
+  "validation": {
+    "schema": "trace-envelope/1",
+    "status": "valid",
+    "mapper": "agent/trace-v1@1.1.0",
+    "evidence": "Append-only SQLite event ledger (hash-chained, immutable via trigger) as recorded in experiments/geometry/runs.json or a deterministic fake-provider replay"
+  }
+}

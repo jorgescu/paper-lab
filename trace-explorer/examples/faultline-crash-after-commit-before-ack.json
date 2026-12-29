@@ -1,0 +1,326 @@
+{
+  "schema": "trace-envelope/1",
+  "source": {
+    "instrument": "faultline",
+    "revision": "2bac5355442b2cea0f58b607141f10adf005cf2c",
+    "adapter": "@systems-scenarios/faultline-trace@1.1.0"
+  },
+  "execution": {
+    "id": "journal:crash_after_commit_before_ack/SUCCEEDED/43-54",
+    "kind": "journal-replay",
+    "detail": {
+      "fault": "crash_after_commit_before_ack",
+      "state": "SUCCEEDED",
+      "attempts": 2,
+      "effects": 1,
+      "outbox": 1,
+      "first_worker_exit": -9
+    }
+  },
+  "clock": {
+    "domain": "database",
+    "semantics": "PostgreSQL database wall clock (timestamptz) plus the append-only attempts-journal sequence; physical time recorded by the DB, never conflated with scheduler ticks or agent steps.",
+    "unit": "timestamptz"
+  },
+  "events": [
+    {
+      "id": "e0",
+      "order": 0,
+      "source_id": "faultline",
+      "type": "QUEUED",
+      "clock": {
+        "domain": "database",
+        "sequence": 43
+      },
+      "status": "observed",
+      "state": {
+        "from": null,
+        "to": "QUEUED"
+      },
+      "payload": {
+        "token": 0,
+        "semantic": "submission"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 43
+      },
+      "evidence_ref": 0,
+      "label": "Job entered the queue · token 0"
+    },
+    {
+      "id": "e1",
+      "order": 1,
+      "source_id": "faultline",
+      "type": "LEASED",
+      "clock": {
+        "domain": "database",
+        "sequence": 44
+      },
+      "status": "observed",
+      "state": {
+        "from": "QUEUED",
+        "to": "LEASED"
+      },
+      "payload": {
+        "token": 1,
+        "fence": "lease_version",
+        "semantic": "lease-acquired"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 44
+      },
+      "evidence_ref": 1,
+      "label": "Worker acquired a lease · token 1"
+    },
+    {
+      "id": "e2",
+      "order": 2,
+      "source_id": "faultline",
+      "type": "RUNNING",
+      "clock": {
+        "domain": "database",
+        "sequence": 45
+      },
+      "status": "observed",
+      "state": {
+        "from": "LEASED",
+        "to": "RUNNING"
+      },
+      "payload": {
+        "token": 1,
+        "semantic": "attempt-started"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 45
+      },
+      "evidence_ref": 2,
+      "label": "Attempt started · token 1"
+    },
+    {
+      "id": "e3",
+      "order": 3,
+      "source_id": "faultline",
+      "type": "OUTBOX_COMMITTED",
+      "clock": {
+        "domain": "database",
+        "sequence": 46
+      },
+      "status": "observed",
+      "payload": {
+        "token": 1,
+        "boundary": "transaction",
+        "semantic": "intent-committed"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 46
+      },
+      "evidence_ref": 3,
+      "label": "One intent committed · token 1"
+    },
+    {
+      "id": "e4",
+      "order": 4,
+      "source_id": "faultline",
+      "type": "CRASH_WINDOW",
+      "clock": {
+        "domain": "database",
+        "sequence": 47
+      },
+      "status": "observed",
+      "payload": {
+        "token": 1,
+        "semantic": "crash-window"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 47
+      },
+      "evidence_ref": 4,
+      "label": "Post-commit crash window entered · token 1"
+    },
+    {
+      "id": "e5",
+      "order": 5,
+      "source_id": "faultline",
+      "type": "LEASE_EXPIRED",
+      "clock": {
+        "domain": "database",
+        "sequence": 48
+      },
+      "status": "observed",
+      "payload": {
+        "token": 1,
+        "semantic": "lease-expired"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 48
+      },
+      "evidence_ref": 5,
+      "label": "Lease expired before acknowledgement · token 1"
+    },
+    {
+      "id": "e6",
+      "order": 6,
+      "source_id": "faultline",
+      "type": "RETRY_WAIT",
+      "clock": {
+        "domain": "database",
+        "sequence": 49
+      },
+      "status": "observed",
+      "state": {
+        "from": "RUNNING",
+        "to": "RETRY_WAIT"
+      },
+      "payload": {
+        "token": 1,
+        "semantic": "retry-scheduled"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 49
+      },
+      "evidence_ref": 6,
+      "label": "Retry scheduled · token 1"
+    },
+    {
+      "id": "e7",
+      "order": 7,
+      "source_id": "faultline",
+      "type": "EFFECT_RECORDED",
+      "clock": {
+        "domain": "database",
+        "sequence": 50
+      },
+      "status": "observed",
+      "payload": {
+        "token": 1,
+        "effect": "synthetic_notification",
+        "semantic": "effect-recorded"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 50
+      },
+      "evidence_ref": 7,
+      "label": "Sink recorded the effect · token 1"
+    },
+    {
+      "id": "e8",
+      "order": 8,
+      "source_id": "faultline",
+      "type": "LEASED",
+      "clock": {
+        "domain": "database",
+        "sequence": 51
+      },
+      "status": "observed",
+      "state": {
+        "from": "RETRY_WAIT",
+        "to": "LEASED"
+      },
+      "payload": {
+        "token": 2,
+        "fence": "lease_version",
+        "semantic": "lease-acquired"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 51
+      },
+      "evidence_ref": 8,
+      "label": "Worker acquired a lease · token 2"
+    },
+    {
+      "id": "e9",
+      "order": 9,
+      "source_id": "faultline",
+      "type": "RUNNING",
+      "clock": {
+        "domain": "database",
+        "sequence": 52
+      },
+      "status": "observed",
+      "state": {
+        "from": "LEASED",
+        "to": "RUNNING"
+      },
+      "payload": {
+        "token": 2,
+        "semantic": "attempt-started"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 52
+      },
+      "evidence_ref": 9,
+      "label": "Attempt started · token 2"
+    },
+    {
+      "id": "e10",
+      "order": 10,
+      "source_id": "faultline",
+      "type": "OUTBOX_REUSED",
+      "clock": {
+        "domain": "database",
+        "sequence": 53
+      },
+      "status": "observed",
+      "payload": {
+        "token": 2,
+        "boundary": "transaction",
+        "semantic": "intent-reused"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 53
+      },
+      "evidence_ref": 10,
+      "label": "Retry found the existing intent · token 2"
+    },
+    {
+      "id": "e11",
+      "order": 11,
+      "source_id": "faultline",
+      "type": "SUCCEEDED",
+      "clock": {
+        "domain": "database",
+        "sequence": 54
+      },
+      "status": "observed",
+      "state": {
+        "from": "RUNNING",
+        "to": "SUCCEEDED"
+      },
+      "payload": {
+        "token": 2,
+        "semantic": "acknowledged"
+      },
+      "provenance": {
+        "journal": "attempts",
+        "journal_seq": 54
+      },
+      "evidence_ref": 11,
+      "label": "Job acknowledged · token 2"
+    }
+  ],
+  "summary": {
+    "fault": "crash_after_commit_before_ack",
+    "state": "SUCCEEDED",
+    "attempts": 2,
+    "effects": 1,
+    "outbox": 1,
+    "first_worker_exit": -9
+  },
+  "validation": {
+    "schema": "trace-envelope/1",
+    "status": "valid",
+    "mapper": "faultline/trace-v1@1.1.0",
+    "evidence": "PostgreSQL attempts journal (immutable via trigger) as recorded in docs/case-studies/faultline-evidence/run.json or a live replay"
+  }
+}
