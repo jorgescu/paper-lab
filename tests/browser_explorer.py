@@ -59,12 +59,11 @@ def exercise(page, w):
     def tab(name):
         # Narrow viewports show one panel at a time through the tab strip
         # (explorer.css); desktop shows all panels and the strip is hidden.
-        loc(f"#tabStrip button[aria-pressed]").count()  # strip always exists
-        page.evaluate("""(name) => {
-          const btn = [...document.querySelectorAll('#tabStrip button')]
-            .find((b) => b.textContent.trim() === name);
-          if (btn) btn.click();
-        }""", name)
+        # Real clicks transfer focus away from the search input before
+        # hiding it. A synthetic click can leave it focused until repaint.
+        strip = loc("#tabStrip")
+        if strip.is_visible():
+            strip.get_by_role("button", name=name, exact=True).click()
 
     def detail_text():
         tab("Event")
@@ -132,7 +131,7 @@ def exercise(page, w):
     causal = loc("#detail .causal button")
     assert causal.count() >= 1, "ledger events must expose causal links"
     log("    clicking causal link")
-    causal.first.click(force=True)
+    causal.first.click()
     log("    causal link clicked")
     assert re.search(r"Event e\d+", detail_text())
     # Keyboard: End/Home clamp, Space plays and pauses.
@@ -142,8 +141,7 @@ def exercise(page, w):
     assert loc("#cursor").inner_text() == f"1/{total}"
     page.keyboard.press(" ")
     assert loc("#play").get_attribute("aria-pressed") == "true"
-    page.wait_for_timeout(900)
-    assert loc("#cursor").inner_text() != f"1/{total}", "playback did not advance"
+    expect(loc("#cursor")).not_to_have_text(f"1/{total}", timeout=5000)
     page.keyboard.press(" ")
     assert loc("#play").get_attribute("aria-pressed") == "false"
     snap("-causal")
@@ -170,9 +168,12 @@ def exercise(page, w):
     page.keyboard.type("zzz-no-such-event")
     assert timeline_count() == 0
     assert "No visible event" in detail_text()
-    # Escape must clear the focused search field while it is still focused
-    # (switching panels first would move focus and defeat the check).
-    focus_search()
+    # Mobile panel changes moved focus. Desktop kept the search field
+    # active, so typing "/" there would append to the query.
+    if loc("#tabStrip").is_visible():
+        focus_search()
+    expect(loc("#search")).to_be_focused()
+    expect(loc("#search")).to_have_value("zzz-no-such-event")
     page.keyboard.press("Escape")
     assert page.evaluate("document.getElementById('search').value") == ""
     assert timeline_count() == full
