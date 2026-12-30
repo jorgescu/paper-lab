@@ -66,3 +66,5 @@ node trace-explorer/build.mjs
 Open `trace-explorer/dist/index.html` in a browser. Use the arrow keys to step through the filtered events and `/` to focus the search field. The independent build verifies the pinned schema, validator and three examples in `trace-explorer/examples.manifest.json`. It leaves both historical workbenches and their evidence unchanged.
 
 With Playwright and Chromium installed, run `python tests/browser_explorer.py`. Set `CHROMIUM` to an installed browser path if needed.
+
+Workbench checks also run these tests automatically on pushes and pull requests. To repeat the isolated check locally, install the Python dependencies and Chromium as described above, then run `python -m unittest discover -s tests -p test_explorer.py -v`. The test excludes generated Explorer evidence and builds, runs the Node checks, rebuilds the HTML, verifies its SHA-256 and exercises the result offline at four widths. For an intentional HTML change, review the new build and update the digest in `tests/test_explorer.py`.
