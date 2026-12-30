@@ -1,0 +1,62 @@
+/* explorer.css — Unified Trace Explorer additions on top of lab.css
+  . The Inspectable Systems identity (palette, typography,
+   focus rings, aria-pressed states, responsive breakpoints) comes from
+   lab.css; this file only adds the timeline, filter chips, clock axis and
+   causal-link parts. At 360/390px the lab.css breakpoints collapse the
+   layout; these rules keep the mono columns readable. */
+/* Imported filenames and identifiers can have no natural break points. */
+#traceTabs button,#importMsg,.chips button,.causal button,.tl .ty{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){
+  #traceTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+  #traceTabs button{width:100%;text-align:left}
+}
+.tl{display:grid}
+/* The classic grid overflow fix: a grid item's automatic minimum size is its
+   min-content, which would widen the 1fr track on narrow viewports. The
+   timeline scrolls inside .scroll and long values wrap elsewhere, so the
+   items may always shrink to their track. */
+.layout>div{min-width:0}
+/* Panel tab strip: hidden on desktop (all panels visible), shown at the
+   lab.css mobile breakpoint where panels switch one at a time. */
+#tabStrip{display:none}
+@media(max-width:650px){
+#tabStrip{display:flex}
+section[data-tab]{display:none}
+section[data-tab].panel-on{display:block}
+}
+.tl button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 12px;min-height:38px;font:14px/1.4 var(--mono)}
+.tl button:hover{background:#141414}
+.tl button[aria-pressed=true]{background:#24141b;color:#eee4ea}
+.tl .idx{min-width:34px;color:var(--muted)}
+.tl .st{min-width:74px}
+.tl .s-observed{color:var(--blue)}
+.tl .s-violated{color:var(--pink)}
+.tl .s-enforced{color:var(--gold)}
+.tl .ty{min-width:150px;color:#e3e1df}
+.tl .lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+/* The title-bar status badge must wrap inside the viewport on narrow
+   screens (lab.css sets it inline-flex, whose min-content could overflow). */
+#traceStatus{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:13px var(--mono);min-height:32px;padding:2px 9px}
+.axis{position:relative;height:38px;border:1px solid var(--line);border-radius:5px;background:#070707;margin-top:8px;overflow:hidden}
+.axis .grid{position:absolute;top:0;bottom:0;width:1px;background:#242424}
+.axis .mark{position:absolute;top:5px;bottom:5px;width:2px;background:var(--pink)}
+.axis .end{position:absolute;bottom:3px;font:12px var(--mono);color:var(--muted)}
+.axis .end.l{left:6px}
+.axis .end.r{right:6px}
+.causal{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.causal button{font:13px var(--mono);min-height:32px}
+#detail pre{margin:0}
+#detail dl{margin:6px 0}
+.kbd{border:1px solid #525252;border-radius:4px;padding:0 6px;font:13px var(--mono)}
+@media(max-width:650px){
+.tl button{font-size:13px;padding:6px 8px;gap:6px}
+.tl .ty{min-width:104px}
+.tl .st{min-width:58px}
+.tl .idx{min-width:26px}
+/* Narrow viewports: nowrap min-content columns overflow the grid, so labels
+   wrap and type/status columns give up their minimum widths. */
+.tl button{flex-wrap:wrap}
+.tl .lb{white-space:normal;overflow-wrap:anywhere}
+}

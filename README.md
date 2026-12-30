@@ -51,3 +51,20 @@ Open Import. Review the candidate lines and their page numbers against the autho
 Two reviewed studies, a synthetic evaluation audit, a direct-mapped cache control and a recorded Meep square. Read the [Schneider](studies/schneider/README.md) and [Liu & Layland](studies/liu/README.md) reports for expected and observed outcomes. No empirical validation, autonomous theorem proving or native CST result.
 
 Original work by Jorge. No outbound license has been assigned to these projects or the prior Inspectable Systems snapshots. The three third-party Neil2DP scripts retain their [MIT notice](vendor/neil/LICENSE). No papers, external figures, data about people or proprietary CST binaries are bundled.
+
+## Unified Trace Explorer
+
+Open a scheduler trace, a queue retry or an agent decision in one offline viewer. Each trace keeps its own clock and event identifiers. Inspect causal links, filter by outcome, or import a local trace-envelope/1 JSON file up to 5 MiB and 5,000 events. The viewer validates imports and renders labels as text.
+
+From the repository root with Node 24, run
+
+```sh
+node --test tests/explorer.test.cjs tests/trace-css.test.cjs
+node trace-explorer/build.mjs
+```
+
+Open `trace-explorer/dist/index.html` in a browser. Use the arrow keys to step through the filtered events and `/` to focus the search field. The independent build verifies the pinned schema, validator and three examples in `trace-explorer/examples.manifest.json`. It leaves both historical workbenches and their evidence unchanged.
+
+With Playwright and Chromium installed, run `python tests/browser_explorer.py`. Set `CHROMIUM` to an installed browser path if needed.
+
+Workbench checks also run these tests automatically on pushes and pull requests. To repeat the isolated check locally, install the Python dependencies and Chromium as described above, then run `python -m unittest discover -s tests -p test_explorer.py -v`. The test excludes generated Explorer evidence and builds, runs the Node checks, rebuilds the HTML, verifies its SHA-256 and exercises the result offline at four widths. For an intentional HTML change, review the new build and update the digest in `tests/test_explorer.py`.

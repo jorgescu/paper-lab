@@ -1,0 +1,12 @@
+{
+  "note": "Local trace-envelope/1 schema and validator with three recorded examples. The build verifies the SHA-256 digest of every input below.",
+  "contract": {
+    "envelope.schema.json": "9be9f1e8ef58186137c4789c4531cb90b92bdd86c202eb78e41be7d7ad9913c9",
+    "envelope-validate.mjs": "0befe5e3cccb3ab982c62818afa4990d6338b32c445f4955f6de8db843a757b9"
+  },
+  "examples": {
+    "chronos-deadline-crossover.json": "eb540a7f06612a34ac3889cfd25f20243adb51c87dddc4a603acded862247af4",
+    "faultline-crash-after-commit-before-ack.json": "bca103b2a920b87a410d2f989cf0ef8ec34481a33c8a5f8919ffe277306b4d02",
+    "agent-geometry-contradiction.json": "779b6c23aa176e60e52a9c544e7b0b1fc2ce6bda1ba41ff8d6d9cc4c61cad2b0"
+  }
+}

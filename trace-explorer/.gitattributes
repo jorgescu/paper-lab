@@ -1,0 +1,4 @@
+# Preserve the SHA-256 digests of pinned inputs on every checkout.
+contract/* -text
+examples/*.json -text
+examples.manifest.json -text

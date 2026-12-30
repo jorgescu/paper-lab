@@ -1,0 +1,1050 @@
+{
+  "schema": "trace-envelope/1",
+  "source": {
+    "instrument": "chronos",
+    "revision": "34d61d47bdc9404d8d372251bca9b7b37d6100a6",
+    "adapter": "@systems-scenarios/chronos-trace@1.1.0"
+  },
+  "execution": {
+    "id": "simulation:Deadline crossover/RM/0-34",
+    "kind": "simulation",
+    "detail": {
+      "policy": "RM",
+      "scenario": "Deadline crossover",
+      "horizon": 35,
+      "misses": 1,
+      "preemptions": 5,
+      "busy": 34,
+      "end": 34
+    }
+  },
+  "clock": {
+    "domain": "scheduler",
+    "semantics": "Chronos logical scheduler tick: simulation time advancing in the scenario unit (ticks or us), emitted by packages/scheduler-core. Never wall-clock, database time or agent steps.",
+    "unit": "ticks"
+  },
+  "events": [
+    {
+      "id": "e0",
+      "order": 0,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 0
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 1,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 0,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e1",
+      "order": 1,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 0
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 1,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 1,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e2",
+      "order": 2,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 0
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 1,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 2,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e3",
+      "order": 3,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 2
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 1,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 3,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e4",
+      "order": 4,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 2
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 1,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 4,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e5",
+      "order": 5,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 5
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 1,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 5,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e6",
+      "order": 6,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 5
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 2,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 6,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e7",
+      "order": 7,
+      "source_id": "chronos",
+      "type": "preempt",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 5
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 1,
+        "semantic": "cpu-preempted"
+      },
+      "evidence_ref": 7,
+      "label": "CPU reassigned to A#2."
+    },
+    {
+      "id": "e8",
+      "order": 8,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 5
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 2,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 8,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e9",
+      "order": 9,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 7
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 2,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 9,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e10",
+      "order": 10,
+      "source_id": "chronos",
+      "type": "deadline_missed",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 7
+      },
+      "status": "violated",
+      "payload": {
+        "task": "B",
+        "seq": 1,
+        "semantic": "deadline-missed"
+      },
+      "evidence_ref": 10,
+      "label": "Absolute deadline reached with unfinished work."
+    },
+    {
+      "id": "e11",
+      "order": 11,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 7
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 2,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 11,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e12",
+      "order": 12,
+      "source_id": "chronos",
+      "type": "resume",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 7
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 1,
+        "semantic": "cpu-resumed"
+      },
+      "evidence_ref": 12,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e13",
+      "order": 13,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 8
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 1,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 13,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e14",
+      "order": 14,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 8
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 2,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 14,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e15",
+      "order": 15,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 10
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 2,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 15,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e16",
+      "order": 16,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 10
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 3,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 16,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e17",
+      "order": 17,
+      "source_id": "chronos",
+      "type": "preempt",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 10
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 2,
+        "semantic": "cpu-preempted"
+      },
+      "evidence_ref": 17,
+      "label": "CPU reassigned to A#3."
+    },
+    {
+      "id": "e18",
+      "order": 18,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 10
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 3,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 18,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e19",
+      "order": 19,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 12
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 3,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 19,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e20",
+      "order": 20,
+      "source_id": "chronos",
+      "type": "resume",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 12
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 2,
+        "semantic": "cpu-resumed"
+      },
+      "evidence_ref": 20,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e21",
+      "order": 21,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 14
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 2,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 21,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e22",
+      "order": 22,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 14
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 2,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 22,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e23",
+      "order": 23,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 14
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 3,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 23,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e24",
+      "order": 24,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 14
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 3,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 24,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e25",
+      "order": 25,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 15
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 3,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 25,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e26",
+      "order": 26,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 15
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 4,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 26,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e27",
+      "order": 27,
+      "source_id": "chronos",
+      "type": "preempt",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 15
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 3,
+        "semantic": "cpu-preempted"
+      },
+      "evidence_ref": 27,
+      "label": "CPU reassigned to A#4."
+    },
+    {
+      "id": "e28",
+      "order": 28,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 15
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 4,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 28,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e29",
+      "order": 29,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 17
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 4,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 29,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e30",
+      "order": 30,
+      "source_id": "chronos",
+      "type": "resume",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 17
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 3,
+        "semantic": "cpu-resumed"
+      },
+      "evidence_ref": 30,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e31",
+      "order": 31,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 20
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 3,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 31,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e32",
+      "order": 32,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 20
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 4,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 32,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e33",
+      "order": 33,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 20
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 5,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 33,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e34",
+      "order": 34,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 20
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 5,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 34,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e35",
+      "order": 35,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 21
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 3,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 35,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e36",
+      "order": 36,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 21
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 4,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 36,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e37",
+      "order": 37,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 22
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 5,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 37,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e38",
+      "order": 38,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 22
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 4,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 38,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e39",
+      "order": 39,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 25
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 5,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 39,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e40",
+      "order": 40,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 25
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 6,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 40,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e41",
+      "order": 41,
+      "source_id": "chronos",
+      "type": "preempt",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 25
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 4,
+        "semantic": "cpu-preempted"
+      },
+      "evidence_ref": 41,
+      "label": "CPU reassigned to A#6."
+    },
+    {
+      "id": "e42",
+      "order": 42,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 25
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 6,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 42,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e43",
+      "order": 43,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 27
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 6,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 43,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e44",
+      "order": 44,
+      "source_id": "chronos",
+      "type": "resume",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 27
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 4,
+        "semantic": "cpu-resumed"
+      },
+      "evidence_ref": 44,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e45",
+      "order": 45,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 28
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 4,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 45,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e46",
+      "order": 46,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 28
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 4,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 46,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e47",
+      "order": 47,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 28
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 5,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 47,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e48",
+      "order": 48,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 28
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 5,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 48,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e49",
+      "order": 49,
+      "source_id": "chronos",
+      "type": "deadline_met",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 30
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 6,
+        "semantic": "deadline-met"
+      },
+      "evidence_ref": 49,
+      "label": "Job already completed by its deadline."
+    },
+    {
+      "id": "e50",
+      "order": 50,
+      "source_id": "chronos",
+      "type": "release",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 30
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 7,
+        "semantic": "job-released"
+      },
+      "evidence_ref": 50,
+      "label": "Job enters the ready queue."
+    },
+    {
+      "id": "e51",
+      "order": 51,
+      "source_id": "chronos",
+      "type": "preempt",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 30
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 5,
+        "semantic": "cpu-preempted"
+      },
+      "evidence_ref": 51,
+      "label": "CPU reassigned to A#7."
+    },
+    {
+      "id": "e52",
+      "order": 52,
+      "source_id": "chronos",
+      "type": "dispatch",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 30
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 7,
+        "semantic": "cpu-dispatched"
+      },
+      "evidence_ref": 52,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e53",
+      "order": 53,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 32
+      },
+      "status": "observed",
+      "payload": {
+        "task": "A",
+        "seq": 7,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 53,
+      "label": "Execution budget exhausted."
+    },
+    {
+      "id": "e54",
+      "order": 54,
+      "source_id": "chronos",
+      "type": "resume",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 32
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 5,
+        "semantic": "cpu-resumed"
+      },
+      "evidence_ref": 54,
+      "label": "Selected by RM at this scheduling instant."
+    },
+    {
+      "id": "e55",
+      "order": 55,
+      "source_id": "chronos",
+      "type": "finish",
+      "clock": {
+        "domain": "scheduler",
+        "tick": 34
+      },
+      "status": "observed",
+      "payload": {
+        "task": "B",
+        "seq": 5,
+        "semantic": "job-finished"
+      },
+      "evidence_ref": 55,
+      "label": "Execution budget exhausted."
+    }
+  ],
+  "summary": {
+    "policy": "RM",
+    "misses": 1,
+    "preemptions": 5,
+    "busy": 34,
+    "end": 34,
+    "jobs": 12
+  },
+  "validation": {
+    "schema": "trace-envelope/1",
+    "status": "valid",
+    "mapper": "chronos/trace-v1@1.1.0",
+    "evidence": "Deterministic packages/scheduler-core simulation of the recorded scenario fixtures; the crossover capture is documented in docs/case-studies/chronos-evidence"
+  }
+}
